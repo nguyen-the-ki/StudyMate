@@ -6,20 +6,20 @@
 <title>StudyMate — Gap-filling practice (Business Studies)</title>
 <style>
   :root {
-    --bg-app: #faf6f8;
-    --bg-sidebar: #fbf3f6;
+    --bg-app: #f5f8f5;
+    --bg-sidebar: #f0f6f1;
     --bg-card: #ffffff;
-    --bg-soft: #f7edf2;
-    --bg-chip: #f9e8ef;
-    --bg-hover: #f4e6ec;
-    --border: #ecdbe3;
-    --border-strong: #dfb9ca;
-    --text-main: #1d1520;
-    --text-muted: #6b5e70;
-    --text-faint: #9a8d9f;
-    --plum: #8a2c5b;
-    --plum-dark: #6f2048;
-    --plum-soft: #f4d8e6;
+    --bg-soft: #eef5ef;
+    --bg-chip: #e5f1e7;
+    --bg-hover: #e9f2eb;
+    --border: #dce8de;
+    --border-strong: #bfd3c2;
+    --text-main: #1b241d;
+    --text-muted: #5e6f61;
+    --text-faint: #89998d;
+    --plum: #2f7847;
+    --plum-dark: #245c37;
+    --plum-soft: #dcefe1;
     --green: #1f7a4c;
     --green-bg: #e7f6ee;
     --green-border: #a6dfc0;
@@ -29,7 +29,7 @@
     --amber: #a86200;
     --amber-bg: #fff4df;
     --amber-border: #f3d28e;
-    --shadow-card: 0 2px 12px rgba(72, 24, 48, 0.04);
+    --shadow-card: 0 2px 12px rgba(30, 65, 38, 0.06);
     --radius-lg: 16px;
     --radius-md: 12px;
     --radius-sm: 9px;
@@ -138,7 +138,7 @@
   .nav-btn.active {
     background: var(--plum-soft);
     color: var(--plum-dark);
-    border-color: #e7bfd3;
+    border-color: #b7d8c0;
   }
 
   .nav-left {
@@ -152,7 +152,7 @@
     font-weight: 700;
     padding: 1px 8px;
     border-radius: 999px;
-    background: rgba(138, 44, 91, 0.1);
+    background: rgba(47, 120, 71, 0.1);
     color: var(--plum-dark);
   }
 
@@ -302,14 +302,14 @@
     flex: 1;
     height: 7px;
     border-radius: 999px;
-    background: #efe6eb;
+    background: #e5eee6;
     overflow: hidden;
   }
 
   .streak-fill {
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, var(--plum), #c64b86);
+    background: linear-gradient(90deg, var(--plum), #67a77b);
     border-radius: 999px;
     transition: width 0.25s ease;
   }
@@ -416,7 +416,7 @@
   .q-progress-bar {
     height: 4px;
     width: 100%;
-    background: #f2e8ed;
+    background: #e5eee6;
     border-radius: 999px;
     overflow: hidden;
     margin-bottom: 20px;
@@ -608,12 +608,6 @@
     font: inherit;
   }
 
-  .keyterms-available {
-    margin: 12px 0;
-    color: var(--text-muted);
-    font-size: 13px;
-  }
-
   .keyterms-session-top {
     display: flex;
     align-items: center;
@@ -696,7 +690,7 @@
   .keyterms-answer-input:focus {
     outline: none;
     border-color: var(--plum);
-    box-shadow: 0 0 0 3px rgba(138, 44, 91, 0.12);
+    box-shadow: 0 0 0 3px rgba(47, 120, 71, 0.12);
   }
 
   #keyTermsPauseBtn {
@@ -823,7 +817,7 @@
     width: 100%;
     padding: 12px 15px;
     border-radius: var(--radius-md);
-    border: 1.5px solid #e2d3db;
+    border: 1.5px solid var(--border-strong);
     font-family: inherit;
     font-size: 15px;
     color: var(--text-main);
@@ -832,13 +826,13 @@
   }
 
   .gap-input::placeholder {
-    color: #b4a7b8;
+    color: #89998d;
   }
 
   .gap-input:focus {
     outline: none;
     border-color: var(--plum);
-    box-shadow: 0 0 0 3px rgba(138, 44, 91, 0.12);
+    box-shadow: 0 0 0 3px rgba(47, 120, 71, 0.12);
   }
 
   .gap-input.is-correct {
@@ -862,7 +856,7 @@
     align-items: center;
     gap: 9px;
     padding-bottom: 18px;
-    border-bottom: 1px solid #f2e8ed;
+    border-bottom: 1px solid #e5eee6;
   }
 
   .btn-primary {
@@ -1140,7 +1134,7 @@
     border-radius: var(--radius-md);
     padding: 16px 18px;
     margin-bottom: 12px;
-    background: #fffdfd;
+    background: #fff;
   }
 
   .mistake-item-top {
@@ -1447,7 +1441,6 @@
               <option value="unstudied">Not studied</option>
             </select>
           </div>
-          <div class="keyterms-available" id="keyTermsAvailableCount"></div>
           <button type="submit" class="btn-primary" id="keyTermsStartBtn">Start session</button>
         </form>
       </article>
@@ -1897,7 +1890,7 @@
       orderedIds = validSaved.concat(missing);
     }
     const byId = new Map(all.map(function (q) { return [q.id, q]; }));
-    return orderedIds
+    const filteredQuestions = orderedIds
       .map(function (id) { return byId.get(id); })
       .filter(function (q) {
         if (!q) return false;
@@ -1909,6 +1902,7 @@
         if (state.statusFilter === "FLAGGED" && !state.flagged[q.id]) return false;
         return true;
       });
+    return getUniqueQuestionCards(filteredQuestions);
   }
 
   // DOM references
@@ -1973,7 +1967,6 @@
   const keyTermsRandomCount = document.getElementById("keyTermsRandomCount");
   const keyTermsCategoryField = document.getElementById("keyTermsCategoryField");
   const keyTermsCategory = document.getElementById("keyTermsCategory");
-  const keyTermsAvailableCount = document.getElementById("keyTermsAvailableCount");
   const keyTermsStartBtn = document.getElementById("keyTermsStartBtn");
   const keyTermsCorrectCount = document.getElementById("keyTermsCorrectCount");
   const keyTermsIncorrectCount = document.getElementById("keyTermsIncorrectCount");
@@ -2134,7 +2127,6 @@
       keyTermsRandomCount.value = String(availableCount);
     }
 
-    keyTermsAvailableCount.textContent = availableCount + (availableCount === 1 ? " term available." : " terms available.");
     const randomCount = Number(keyTermsRandomCount.value);
     keyTermsStartBtn.disabled = availableCount === 0 ||
       (randomMode && (!Number.isInteger(randomCount) || randomCount < 1 || randomCount > availableCount));
@@ -2261,12 +2253,37 @@
   }
 
   function getWordCombinationGroup(q) {
-    if (!q || q.hint !== "Use a word combination from the bank." || !q.wordbank) return null;
+    const groupKey = getWordCombinationGroupKey(q);
+    if (!groupKey) return null;
     return getAllQuestions().filter(function (item) {
-      return item.unit === q.unit &&
-        item.hint === q.hint &&
-        JSON.stringify(item.wordbank) === JSON.stringify(q.wordbank);
+      return getWordCombinationGroupKey(item) === groupKey;
     });
+  }
+
+  function getWordCombinationGroupKey(q) {
+    if (!q || q.hint !== "Use a word combination from the bank." || !q.wordbank) return null;
+    return JSON.stringify([q.unit, q.hint, q.wordbank]);
+  }
+
+  function getUniqueQuestionCards(questions) {
+    const seenGroups = new Set();
+    return questions.filter(function (question) {
+      const groupKey = getWordCombinationGroupKey(question);
+      if (!groupKey) return true;
+      if (seenGroups.has(groupKey)) return false;
+      seenGroups.add(groupKey);
+      return true;
+    });
+  }
+
+  function getQuestionCardResult(question) {
+    const group = getWordCombinationGroup(question);
+    if (!group || group.length < 2) return state.results[question.id];
+
+    const results = group.map(function (item) { return state.results[item.id]; });
+    if (results.every(function (result) { return result === "correct"; })) return "correct";
+    if (results.some(function (result) { return result === "incorrect"; })) return "incorrect";
+    return undefined;
   }
 
   function renderWordCombinationSet(group) {
@@ -2298,7 +2315,9 @@
 
   function updateHeaderAndStats() {
     const all = getAllQuestions();
-    totalQuestionsPill.textContent = activeView === "keyterms" ? KEY_TERMS.length + " keyterms" : all.length + " questions";
+    totalQuestionsPill.textContent = activeView === "keyterms"
+      ? KEY_TERMS.length + " keyterms"
+      : getUniqueQuestionCards(all).length + " questions";
 
     streakNum.textContent = String(state.streak);
     const modTwo = state.streak % 2;
@@ -2319,7 +2338,7 @@
 
     if (!list.length) {
       qUnitBadge.textContent = "No match";
-      qMetaRight.textContent = "0 / " + getAllQuestions().length + " · 0 attempts";
+      qMetaRight.textContent = "0 / " + getUniqueQuestionCards(getAllQuestions()).length + " · 0 attempts";
       qProgressFill.style.width = "0%";
       qPrompt.textContent = "No questions match the current filter.";
       qPrompt.style.display = "block";
@@ -2434,7 +2453,7 @@
 
   function renderNavigator(list, currentIdx) {
     const totalFiltered = list.length;
-    const correctInFiltered = list.filter(function (q) { return state.results[q.id] === "correct"; }).length;
+    const correctInFiltered = list.filter(function (q) { return getQuestionCardResult(q) === "correct"; }).length;
     navScoreText.textContent = correctInFiltered + "/" + totalFiltered + " correct";
 
     const totalPages = Math.max(1, Math.ceil(totalFiltered / NAV_PAGE_SIZE));
@@ -2460,8 +2479,9 @@
       const globalIdx = startIdx + offset;
       const cls = ["num-btn"];
       if (globalIdx === currentIdx) cls.push("is-current");
-      if (state.results[q.id] === "correct") cls.push("is-correct");
-      else if (state.results[q.id] === "incorrect") cls.push("is-incorrect");
+      const result = getQuestionCardResult(q);
+      if (result === "correct") cls.push("is-correct");
+      else if (result === "incorrect") cls.push("is-incorrect");
       if (state.flagged[q.id]) cls.push("is-flagged");
       return '<button type="button" class="' + cls.join(" ") + '" data-qid="' + escapeHtml(q.id) + '">' + (globalIdx + 1) + "</button>";
     }).join("");
