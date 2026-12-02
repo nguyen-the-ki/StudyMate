@@ -1,0 +1,3144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>StudyMate — Gap-filling practice (Business Studies)</title>
+<style>
+  :root {
+    --bg-app: #faf6f8;
+    --bg-sidebar: #fbf3f6;
+    --bg-card: #ffffff;
+    --bg-soft: #f7edf2;
+    --bg-chip: #f9e8ef;
+    --bg-hover: #f4e6ec;
+    --border: #ecdbe3;
+    --border-strong: #dfb9ca;
+    --text-main: #1d1520;
+    --text-muted: #6b5e70;
+    --text-faint: #9a8d9f;
+    --plum: #8a2c5b;
+    --plum-dark: #6f2048;
+    --plum-soft: #f4d8e6;
+    --green: #1f7a4c;
+    --green-bg: #e7f6ee;
+    --green-border: #a6dfc0;
+    --red: #b8293d;
+    --red-bg: #fdecef;
+    --red-border: #f5b8c2;
+    --amber: #a86200;
+    --amber-bg: #fff4df;
+    --amber-border: #f3d28e;
+    --shadow-card: 0 2px 12px rgba(72, 24, 48, 0.04);
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-sm: 9px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--bg-app);
+    color: var(--text-main);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app-shell {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: 244px;
+    flex-shrink: 0;
+    background: var(--bg-sidebar);
+    border-right: 1px solid var(--border);
+    padding: 20px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 4px 8px 18px;
+  }
+
+  .brand-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--plum);
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -0.01em;
+    color: var(--text-main);
+  }
+
+  .brand-sub {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--plum);
+    text-transform: uppercase;
+    margin-top: 1px;
+  }
+
+  .nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .nav-btn {
+    width: 100%;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 10px 12px;
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    text-align: left;
+  }
+
+  .nav-btn:hover {
+    background: var(--bg-hover);
+    color: var(--text-main);
+  }
+
+  .nav-btn.active {
+    background: var(--plum-soft);
+    color: var(--plum-dark);
+    border-color: #e7bfd3;
+  }
+
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .nav-count {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: rgba(138, 44, 91, 0.1);
+    color: var(--plum-dark);
+  }
+
+  .sidebar-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .btn-outline-wide {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: #fff;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.14s ease;
+  }
+
+  .btn-outline-wide:hover {
+    background: var(--bg-soft);
+  }
+
+  .btn-reset {
+    width: 100%;
+    padding: 7px 10px;
+    border: none;
+    background: transparent;
+    color: var(--text-faint);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 8px;
+  }
+
+  .btn-reset:hover {
+    color: var(--red);
+    background: var(--red-bg);
+  }
+
+  /* Main content */
+  .main-area {
+    flex: 1;
+    min-width: 0;
+    padding: 24px 32px 48px;
+    max-width: 1220px;
+    margin: 0 auto;
+  }
+
+  .top-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  .page-title {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-main);
+  }
+
+  .total-pill {
+    background: #fff;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Streak banner */
+  .streak-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 15px 22px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .flame-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: #fff1e6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .streak-meta {
+    min-width: 128px;
+  }
+
+  .streak-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--text-faint);
+    text-transform: uppercase;
+  }
+
+  .streak-value-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-top: 1px;
+  }
+
+  .streak-num {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+
+  .streak-sub {
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  .streak-track-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .streak-track {
+    flex: 1;
+    height: 7px;
+    border-radius: 999px;
+    background: #efe6eb;
+    overflow: hidden;
+  }
+
+  .streak-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--plum), #c64b86);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  .streak-goal-text {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    font-weight: 500;
+  }
+
+  /* Filter bar */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .filter-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .select-control,
+  .btn-shuffle {
+    height: 38px;
+    padding: 0 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .select-control:hover,
+  .btn-shuffle:hover {
+    border-color: var(--border-strong);
+    background: var(--bg-soft);
+  }
+
+  .btn-shuffle.active {
+    background: var(--plum-soft);
+    border-color: var(--plum);
+    color: var(--plum-dark);
+    font-weight: 700;
+  }
+
+  .filtered-count {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  /* Two-column workspace */
+  .workspace-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 292px;
+    gap: 20px;
+    align-items: start;
+  }
+
+  /* Question card */
+  .q-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px 28px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .q-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .unit-badge {
+    display: inline-flex;
+    align-items: center;
+    background: var(--bg-chip);
+    color: var(--plum-dark);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 11px;
+    border-radius: 999px;
+  }
+
+  .q-meta-right {
+    font-size: 12.5px;
+    color: var(--text-faint);
+    font-weight: 500;
+  }
+
+  .q-progress-bar {
+    height: 4px;
+    width: 100%;
+    background: #f2e8ed;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .q-progress-fill {
+    height: 100%;
+    background: var(--plum);
+    border-radius: 999px;
+    transition: width 0.2s ease;
+  }
+
+  .q-prompt {
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.52;
+    color: var(--text-main);
+    margin: 0 0 10px;
+  }
+
+  .q-hint {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+
+  .wordbank-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+    padding: 10px 12px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+
+  .wordbank-label {
+    width: 100%;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-faint);
+    margin-bottom: 2px;
+  }
+
+  .wb-chip {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    cursor: pointer;
+  }
+
+  .wb-chip:hover {
+    border-color: var(--plum);
+    color: var(--plum-dark);
+  }
+
+  .word-combination-set {
+    margin-bottom: 18px;
+    padding: 18px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+
+  .word-combination-title {
+    margin: 0 0 4px;
+    font-size: 17px;
+  }
+
+  .word-combination-help {
+    margin: 0 0 14px;
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+
+  .set-wordbank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 16px;
+    padding: 12px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+
+  .set-question {
+    padding: 13px 0;
+    border-top: 1px solid var(--border);
+    font-size: 14px;
+  }
+
+  .set-question-text {
+    line-height: 2.4;
+  }
+
+  .set-answer-input {
+    width: min(250px, 100%);
+    margin: 0 5px;
+    padding: 5px 9px;
+    border: 1.5px dashed var(--border-strong);
+    border-radius: 8px;
+    font: inherit;
+  }
+
+  .set-answer-input:focus {
+    outline: 2px solid var(--plum-soft);
+    border-color: var(--plum);
+  }
+
+  .set-answer-input.is-correct {
+    border-style: solid;
+    border-color: var(--green-border);
+    background: var(--green-bg);
+  }
+
+  .set-answer-input.is-wrong {
+    border-style: solid;
+    border-color: var(--red-border);
+    background: var(--red-bg);
+  }
+
+  .keyterms-card {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 26px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+  }
+
+  .keyterms-card h2 {
+    margin: 0 0 6px;
+    font-size: 21px;
+  }
+
+  .keyterms-card p {
+    color: var(--text-muted);
+  }
+
+  .keyterms-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0;
+  }
+
+  .keyterms-summary span {
+    padding: 6px 10px;
+    background: var(--bg-soft);
+    border-radius: 999px;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .keyterms-setup-form {
+    margin-top: 20px;
+  }
+
+  .keyterms-field {
+    margin: 14px 0;
+  }
+
+  .keyterms-field label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .keyterms-field select,
+  .keyterms-field input {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    color: var(--text-main);
+    font: inherit;
+  }
+
+  .keyterms-available {
+    margin: 12px 0;
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+
+  .keyterms-session-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .keyterms-session-definition {
+    min-height: 110px;
+    display: flex;
+    align-items: center;
+    margin: 22px 0;
+    font-size: 20px;
+    line-height: 1.6;
+  }
+
+  @keyframes keyterms-correct-pulse {
+    50% {
+      box-shadow: 0 0 0 6px var(--green-bg);
+      transform: scale(1.012);
+    }
+  }
+
+  @keyframes keyterms-question-exit {
+    to {
+      opacity: 0;
+      transform: translateX(-22px);
+    }
+  }
+
+  @keyframes keyterms-question-enter {
+    from {
+      opacity: 0;
+      transform: translateX(22px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .keyterms-session.is-correct {
+    animation: keyterms-correct-pulse 380ms ease;
+  }
+
+  .keyterms-session.is-leaving {
+    animation: keyterms-question-exit 180ms ease-in forwards;
+  }
+
+  .keyterms-session.is-entering {
+    animation: keyterms-question-enter 280ms ease-out both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .keyterms-session.is-correct,
+    .keyterms-session.is-leaving,
+    .keyterms-session.is-entering {
+      animation-duration: 0.01ms;
+    }
+  }
+
+  .keyterms-answer-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .keyterms-answer-input {
+    flex: 1 1 280px;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    font: inherit;
+  }
+
+  .keyterms-answer-input:focus {
+    outline: none;
+    border-color: var(--plum);
+    box-shadow: 0 0 0 3px rgba(138, 44, 91, 0.12);
+  }
+
+  #keyTermsPauseBtn {
+    margin-top: 12px;
+  }
+
+  .keyterms-feedback {
+    margin: 10px 0 14px;
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 11px;
+    align-items: start;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-soft);
+  }
+
+  .keyterms-feedback[hidden] {
+    display: none;
+  }
+
+  .keyterms-feedback-icon {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #fff;
+    font-size: 15px;
+    font-weight: 800;
+  }
+
+  .keyterms-feedback-title {
+    margin: 1px 0 3px;
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .keyterms-feedback-message {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .keyterms-correct-answer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    margin-top: 10px;
+    padding: 9px 11px;
+    border: 1px solid rgba(184, 41, 61, 0.18);
+    border-radius: var(--radius-sm);
+    background: #fff;
+  }
+
+  .keyterms-correct-answer-label {
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .keyterms-correct-answer-value {
+    color: var(--plum-dark);
+    font-size: 15px;
+    font-weight: 800;
+  }
+
+  .keyterms-feedback.correct {
+    border-color: var(--green-border);
+    background: var(--green-bg);
+  }
+
+  .keyterms-feedback.incorrect {
+    border-color: var(--red-border);
+    background: var(--red-bg);
+  }
+
+  .keyterms-feedback.correct .keyterms-feedback-icon {
+    color: var(--green);
+  }
+
+  .keyterms-feedback.incorrect .keyterms-feedback-icon {
+    color: var(--red);
+  }
+
+  .keyterms-completion {
+    padding: 16px;
+    margin: 18px 0;
+    background: var(--bg-soft);
+    border-radius: var(--radius-md);
+    line-height: 1.7;
+  }
+
+  .inputs-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .gap-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .gap-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--plum-dark);
+    background: var(--bg-chip);
+    padding: 4px 9px;
+    border-radius: 7px;
+    white-space: nowrap;
+  }
+
+  .gap-input {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: var(--radius-md);
+    border: 1.5px solid #e2d3db;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--text-main);
+    background: #fff;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .gap-input::placeholder {
+    color: #b4a7b8;
+  }
+
+  .gap-input:focus {
+    outline: none;
+    border-color: var(--plum);
+    box-shadow: 0 0 0 3px rgba(138, 44, 91, 0.12);
+  }
+
+  .gap-input.is-correct {
+    border-color: var(--green);
+    background: var(--green-bg);
+    color: var(--green);
+    font-weight: 600;
+  }
+
+  .gap-input.is-wrong {
+    border-color: var(--red);
+    background: var(--red-bg);
+    color: var(--red);
+    font-weight: 600;
+  }
+
+  /* Action buttons */
+  .action-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #f2e8ed;
+  }
+
+  .btn-primary {
+    background: var(--plum);
+    color: #fff;
+    border: 1px solid var(--plum);
+    border-radius: var(--radius-sm);
+    padding: 9px 16px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.14s ease;
+  }
+
+  .btn-primary:hover {
+    background: var(--plum-dark);
+  }
+
+  .btn-sec {
+    background: #fff;
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 9px 14px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.14s ease, border-color 0.14s ease;
+  }
+
+  .btn-sec:hover {
+    background: var(--bg-soft);
+    border-color: var(--border-strong);
+  }
+
+  .btn-sec.flagged {
+    background: var(--amber-bg);
+    border-color: var(--amber-border);
+    color: var(--amber);
+    font-weight: 700;
+  }
+
+  /* Feedback box */
+  .feedback-box {
+    margin-top: 14px;
+    padding: 13px 16px;
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    display: none;
+  }
+
+  .feedback-box.show {
+    display: block;
+  }
+
+  .feedback-box.ok {
+    background: var(--green-bg);
+    border: 1px solid var(--green-border);
+    color: var(--green);
+  }
+
+  .feedback-box.err {
+    background: var(--red-bg);
+    border: 1px solid var(--red-border);
+    color: var(--red);
+  }
+
+  .feedback-box.info {
+    background: var(--bg-soft);
+    border: 1px solid var(--border-strong);
+    color: var(--plum-dark);
+  }
+
+  .answer-detail {
+    margin-top: 6px;
+    font-size: 13.5px;
+    color: var(--text-main);
+  }
+
+  /* Footer nav */
+  .q-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+    gap: 12px;
+  }
+
+  .nav-step-btn {
+    background: #fff;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: var(--radius-sm);
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .nav-step-btn:hover:not(:disabled) {
+    color: var(--text-main);
+    border-color: var(--border-strong);
+    background: var(--bg-soft);
+  }
+
+  .nav-step-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .q-index-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  /* Navigator card */
+  .nav-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .nav-card-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .nav-card-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  .nav-score-text {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .nav-card-sub {
+    margin: 2px 0 12px;
+    font-size: 12px;
+    color: var(--text-faint);
+  }
+
+  .legend-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 10px;
+    margin-bottom: 12px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .dot-current { background: var(--plum); }
+  .dot-correct { background: var(--green); }
+  .dot-incorrect { background: var(--red); }
+  .dot-flagged { background: #e09b2d; }
+
+  .nav-page-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 10px;
+    padding: 6px 8px;
+    background: var(--bg-soft);
+    border-radius: 9px;
+  }
+
+  .page-mini-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text-main);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .page-mini-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .page-mini-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .num-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+    max-height: 290px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+
+  .num-btn {
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.08s ease;
+  }
+
+  .num-btn:hover {
+    border-color: var(--plum);
+  }
+
+  .num-btn.is-current {
+    background: var(--plum);
+    border-color: var(--plum);
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .num-btn.is-correct {
+    background: var(--green-bg);
+    border-color: var(--green-border);
+    color: var(--green);
+  }
+
+  .num-btn.is-incorrect {
+    background: var(--red-bg);
+    border-color: var(--red-border);
+    color: var(--red);
+  }
+
+  .num-btn.is-flagged {
+    box-shadow: inset 0 -2.5px 0 #e09b2d;
+  }
+
+  /* Mistakes view */
+  .mistakes-panel {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .mistake-item {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    background: #fffdfd;
+  }
+
+  .mistake-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(29, 21, 32, 0.42);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 50;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    width: 100%;
+    max-width: 520px;
+    padding: 22px 24px;
+    box-shadow: 0 18px 40px rgba(29, 21, 32, 0.2);
+  }
+
+  .modal-title {
+    margin: 0 0 14px;
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  .field-group {
+    margin-bottom: 12px;
+  }
+
+  .field-label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: var(--text-muted);
+  }
+
+  .field-input,
+  .field-select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border-strong);
+    font-family: inherit;
+    font-size: 14px;
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  @media (max-width: 920px) {
+    .app-shell {
+      flex-direction: column;
+    }
+    .sidebar {
+      width: 100%;
+      height: auto;
+      position: static;
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+    }
+    .main-area {
+      padding: 18px 16px 36px;
+    }
+    .workspace-grid {
+      grid-template-columns: 1fr;
+    }
+    .streak-card {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .streak-track-wrap {
+      width: 100%;
+    }
+    .keyterms-card {
+      padding: 20px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div>
+      <div class="brand">
+        <div class="brand-badge">S</div>
+        <div>
+          <div class="brand-title">StudyMate</div>
+          <div class="brand-sub">Business Studies · Revision</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Main navigation">
+        <button type="button" class="nav-btn active" data-view="practice" id="navPractice">
+          <span class="nav-left"><span>◇</span><span>Gap Filling</span></span>
+        </button>
+        <button type="button" class="nav-btn" data-view="mistakes" id="navMistakes">
+          <span class="nav-left"><span>▤</span><span>Review mistakes</span></span>
+          <span class="nav-count" id="mistakesBadge">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="keyterms" id="navKeyterms">
+          <span class="nav-left"><span>▧</span><span>Keyterms</span></span>
+          <span class="nav-count" id="keyTermsCount"></span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="sidebar-footer">
+      <button type="button" class="btn-outline-wide" id="openAddBtn">+ Add custom question</button>
+      <button type="button" class="btn-reset" id="resetBtn">Reset progress</button>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="top-header">
+      <h1 class="page-title" id="pageTitle">Gap-filling practice</h1>
+      <div class="total-pill" id="totalQuestionsPill">0 questions</div>
+    </header>
+
+    <section class="streak-card" aria-label="Current streak">
+      <div class="flame-box" aria-hidden="true">🔥</div>
+      <div class="streak-meta">
+        <div class="streak-label">Current Streak</div>
+        <div class="streak-value-row">
+          <span class="streak-num" id="streakNum">0</span>
+          <span class="streak-sub">correct in a row</span>
+        </div>
+      </div>
+      <div class="streak-track-wrap">
+        <div class="streak-track">
+          <div class="streak-fill" id="streakFill"></div>
+        </div>
+        <div class="streak-goal-text" id="streakGoalText">0/2 to next streak</div>
+      </div>
+    </section>
+
+    <div id="practiceView">
+      <div class="filter-bar">
+        <div class="filter-controls">
+          <select class="select-control" id="unitFilter" aria-label="Filter by unit">
+            <option value="ALL">All units</option>
+          </select>
+          <select class="select-control" id="statusFilter" aria-label="Filter by status">
+            <option value="ALL">All questions</option>
+            <option value="UNANSWERED">Unanswered</option>
+            <option value="CORRECT">Correct</option>
+            <option value="INCORRECT">Incorrect</option>
+            <option value="FLAGGED">Flagged</option>
+          </select>
+          <button type="button" class="btn-shuffle" id="shuffleBtn">⇄ Shuffle</button>
+        </div>
+        <div class="filtered-count" id="filteredCountText">0 questions</div>
+      </div>
+
+      <div class="workspace-grid">
+        <article class="q-card" id="questionCard">
+          <div class="q-header">
+            <span class="unit-badge" id="qUnitBadge">Unit</span>
+            <span class="q-meta-right" id="qMetaRight">0 / 0 · 0 attempts</span>
+          </div>
+          <div class="q-progress-bar">
+            <div class="q-progress-fill" id="qProgressFill"></div>
+          </div>
+
+          <section class="word-combination-set" id="wordCombinationSet" style="display:none;" aria-label="Word combination practice set">
+            <h2 class="word-combination-title">Use a word combination from the bank</h2>
+            <p class="word-combination-help">Complete every sentence. Drag an option into a blank, or type your answer.</p>
+            <div class="set-wordbank" id="setWordbank" aria-label="Shared answer bank"></div>
+            <div id="setQuestions"></div>
+          </section>
+
+          <h2 class="q-prompt" id="qPrompt">Loading question...</h2>
+          <div class="q-hint" id="qHint"></div>
+          <div class="wordbank-strip" id="wordbankStrip" style="display:none;"></div>
+
+          <div class="inputs-stack" id="inputsStack"></div>
+
+          <div class="action-row">
+            <button type="button" class="btn-primary" id="checkBtn">Check answer</button>
+            <button type="button" class="btn-sec" id="revealBtn">Reveal answer</button>
+            <button type="button" class="btn-sec" id="retryBtn">Retry</button>
+            <button type="button" class="btn-sec" id="flagBtn">☆ Flag for review</button>
+          </div>
+
+          <div class="feedback-box" id="feedbackBox" role="status" aria-live="polite"></div>
+
+          <div class="q-footer">
+            <button type="button" class="nav-step-btn" id="prevBtn">← Previous</button>
+            <span class="q-index-label" id="qIndexLabel">0 of 0</span>
+            <button type="button" class="nav-step-btn" id="nextBtn">Next →</button>
+          </div>
+        </article>
+
+        <aside class="nav-card" aria-label="Question navigator">
+          <div class="nav-card-top">
+            <h2 class="nav-card-title">Question navigator</h2>
+            <span class="nav-score-text" id="navScoreText">0/0 correct</span>
+          </div>
+          <p class="nav-card-sub">Tap a number to jump to a question</p>
+
+          <div class="legend-grid">
+            <div class="legend-item"><span class="dot dot-current"></span><span>Current</span></div>
+            <div class="legend-item"><span class="dot dot-correct"></span><span>Correct</span></div>
+            <div class="legend-item"><span class="dot dot-incorrect"></span><span>Incorrect</span></div>
+            <div class="legend-item"><span class="dot dot-flagged"></span><span>Flagged</span></div>
+          </div>
+
+          <div class="nav-page-bar" id="navPageBar">
+            <button type="button" class="page-mini-btn" id="navPrevPage">‹ Prev</button>
+            <span class="page-mini-label" id="navPageLabel">1–40</span>
+            <button type="button" class="page-mini-btn" id="navNextPage">Next ›</button>
+          </div>
+
+          <div class="num-grid" id="numGrid"></div>
+        </aside>
+      </div>
+    </div>
+
+    <section id="mistakesView" class="mistakes-panel" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <div>
+          <h2 style="margin:0;font-size:19px;">Mistakes & Flagged Review</h2>
+          <p style="margin:3px 0 0;font-size:13px;color:var(--text-muted);">Questions you answered incorrectly or flagged for extra practice.</p>
+        </div>
+        <button type="button" class="btn-sec" id="backToPracticeBtn">← Back to practice</button>
+      </div>
+      <div id="mistakesList"></div>
+    </section>
+
+    <section id="keyTermsView" style="display:none;" aria-label="Keyterms and vocabulary revision">
+      <article class="keyterms-card" id="keyTermsSetup">
+        <h2>Start a Keyterms session</h2>
+        <p>Choose whether a Unit or random session includes learned terms, unlearned terms, or both. You can also select a saved result group.</p>
+        <p style="font-size:12px;">Unit groups are inferred from the topics in the term list.</p>
+
+        <div class="keyterms-summary" aria-label="Saved first-answer results">
+          <span id="keyTermsCorrectCount">0 correct first try</span>
+          <span id="keyTermsIncorrectCount">0 incorrect first try</span>
+          <span id="keyTermsUnstudiedCount">0 not studied</span>
+        </div>
+
+        <div class="keyterms-completion" id="keyTermsResumePanel" style="display:none;">
+          <div id="keyTermsResumeText"></div>
+          <button type="button" class="btn-primary" id="keyTermsResumeBtn" style="margin-top:10px;">Resume session</button>
+        </div>
+
+        <form class="keyterms-setup-form" id="keyTermsSetupForm">
+          <div class="keyterms-field">
+            <label for="keyTermsMode">Choose a study group</label>
+            <select id="keyTermsMode">
+              <option value="unit">Study by Unit</option>
+              <option value="random">Random number of terms</option>
+              <option value="category">Study a saved result group</option>
+            </select>
+          </div>
+          <div class="keyterms-field" id="keyTermsLearningStatusField">
+            <label for="keyTermsLearningStatus">Terms to include</label>
+            <select id="keyTermsLearningStatus">
+              <option value="unlearned">Not learned (incorrect or not studied)</option>
+              <option value="learned">Learned (correct first try)</option>
+              <option value="all">All terms</option>
+            </select>
+          </div>
+          <div class="keyterms-field" id="keyTermsUnitField">
+            <label for="keyTermsUnit">Unit</label>
+            <select id="keyTermsUnit"></select>
+          </div>
+          <div class="keyterms-field" id="keyTermsCountField" style="display:none;">
+            <label for="keyTermsRandomCount">Number of random terms</label>
+            <input id="keyTermsRandomCount" type="number" min="1" value="20" required />
+          </div>
+          <div class="keyterms-field" id="keyTermsCategoryField" style="display:none;">
+            <label for="keyTermsCategory">Saved result group</label>
+            <select id="keyTermsCategory">
+              <option value="correct">Correct first try</option>
+              <option value="incorrect">Incorrect first try</option>
+              <option value="unstudied">Not studied</option>
+            </select>
+          </div>
+          <div class="keyterms-available" id="keyTermsAvailableCount"></div>
+          <button type="submit" class="btn-primary" id="keyTermsStartBtn">Start session</button>
+        </form>
+      </article>
+
+      <article class="keyterms-card keyterms-session" id="keyTermsSession" style="display:none;">
+        <div class="keyterms-session-top">
+          <span id="keyTermsIndex"></span>
+          <span id="keyTermsRemaining"></span>
+        </div>
+        <div class="q-progress-bar" style="margin-top:12px;">
+          <div class="q-progress-fill" id="keyTermsProgress"></div>
+        </div>
+        <div class="keyterms-session-definition" id="keyTermsDefinition"></div>
+        <form class="keyterms-answer-form" id="keyTermsAnswerForm">
+          <input type="text" class="keyterms-answer-input" id="keyTermsAnswerInput" autocomplete="off" spellcheck="false" placeholder="Type the keyterm..." />
+          <button type="submit" class="btn-primary" id="keyTermsSubmitBtn">Check term</button>
+        </form>
+        <div class="keyterms-feedback" id="keyTermsFeedback" role="status" aria-live="polite" hidden>
+          <span class="keyterms-feedback-icon" id="keyTermsFeedbackIcon" aria-hidden="true"></span>
+          <div>
+            <div class="keyterms-feedback-title" id="keyTermsFeedbackTitle"></div>
+            <p class="keyterms-feedback-message" id="keyTermsFeedbackMessage"></p>
+            <div class="keyterms-correct-answer" id="keyTermsCorrectAnswerWrap" style="display:none;">
+              <span class="keyterms-correct-answer-label">Correct term</span>
+              <strong class="keyterms-correct-answer-value" id="keyTermsCorrectAnswer"></strong>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="btn-sec" id="keyTermsPauseBtn">Pause and choose another group</button>
+      </article>
+
+      <article class="keyterms-card" id="keyTermsDone" style="display:none;">
+        <h2>Session complete</h2>
+        <p>Every term in this group was answered correctly.</p>
+        <div class="keyterms-completion" id="keyTermsSessionSummary"></div>
+        <button type="button" class="btn-primary" id="keyTermsChooseGroupBtn">Choose another group</button>
+      </article>
+    </section>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="addModal" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+  <div class="modal-card">
+    <h2 class="modal-title" id="addModalTitle">Add custom gap-filling question</h2>
+    <form id="addQuestionForm">
+      <div class="field-group">
+        <label class="field-label" for="customUnit">Unit</label>
+        <select class="field-select" id="customUnit"></select>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="customPrompt">Sentence / Question (use ______ for blank)</label>
+        <input type="text" class="field-input" id="customPrompt" required placeholder="e.g. ______ is the process of dividing a market into distinct groups." />
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="customAnswer">Correct answer (use | for alternatives)</label>
+        <input type="text" class="field-input" id="customAnswer" required placeholder="e.g. market segmentation" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-sec" id="cancelAddBtn">Cancel</button>
+        <button type="submit" class="btn-primary">Save question</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="key-terms-data.js"></script>
+<script>
+(function () {
+  // Compact tuple format: [id, unit, prompt, answersArray, wordbankOrNull, hintOrNull]
+  // Each element of answersArray represents one gap (can be a string or array of acceptable strings).
+  const RAW_QUESTIONS = [
+    // Unit 1: Management & Organization
+    ["U1-M1", "Unit 1: Management & Organization", "A person who provides expert advice to a company is a ______.", [["consultant"]], null, null],
+    ["U1-M2", "Unit 1: Management & Organization", "A situation of danger or difficulty is a ______.", [["crisis"]], null, null],
+    ["U1-M3", "Unit 1: Management & Organization", "A new idea or method is an ______.", [["innovation"]], null, null],
+    ["U1-M4", "Unit 1: Management & Organization", "Something you plan to do or achieve is an ______.", [["objective"]], null, null],
+    ["U1-M5", "Unit 1: Management & Organization", "When someone is raised to a higher or more important position, it is a ______.", [["promotion"]], null, null],
+    ["U1-M6", "Unit 1: Management & Organization", "The section of the economy under government control is the ______.", [["public sector"]], null, null],
+    ["U1-M7", "Unit 1: Management & Organization", "A plan for achieving success is a ______.", [["strategy"]], null, null],
+    ["U1-M8", "Unit 1: Management & Organization", "A person with a less important position in an organization is a ______.", [["subordinate"]], null, null],
+
+    ["U1-C1", "Unit 1: Management & Organization", "1. After an organization has ______, it has to make sure that it achieves them.", [["set objectives"]], ["allocate resources", "deal with crises", "make decisions", "perform tasks", "set objectives", "supervise subordinates"], "Use a word combination from the bank."],
+    ["U1-C2", "Unit 1: Management & Organization", "2. Managers have to find the best way to ______ all the human, physical and capital available to them.", [["allocate resources"]], ["allocate resources", "deal with crises", "make decisions", "perform tasks", "set objectives", "supervise subordinates"], "Use a word combination from the bank."],
+    ["U1-C3", "Unit 1: Management & Organization", "3. Some people ______ better on their own while others work better in teams.", [["perform tasks"]], ["allocate resources", "deal with crises", "make decisions", "perform tasks", "set objectives", "supervise subordinates"], "Use a word combination from the bank."],
+    ["U1-C4", "Unit 1: Management & Organization", "4. Managers ______ the work of their ______ and try to develop their abilities.", [["supervise", "subordinates"]], ["allocate resources", "deal with crises", "make decisions", "perform tasks", "set objectives", "supervise subordinates"], "Two blanks: verb phrase + noun."],
+    ["U1-C5", "Unit 1: Management & Organization", "5. Managers ______ the ______ of their staff to see whether they are reaching their targets.", [["measure", "performance"]], ["allocate resources", "deal with crises", "make decisions", "perform tasks", "set objectives", "supervise subordinates"], "Two blanks: verb + noun."],
+    ["U1-C6", "Unit 1: Management & Organization", "6. Top managers have to be prepared to ______ if they occur and then have to ______ quick ______.", [["deal with crises", "make", "decisions"]], ["allocate resources", "deal with crises", "make decisions", "perform tasks", "set objectives", "supervise subordinates"], "Three blanks: crisis phrase, verb, noun."],
+
+    // Unit 2: Motivation & Job Design
+    ["U2-W1", "Unit 2: Motivation & Job Design", "Find a word in the text which means: 1. making something better and more enjoyable — ______.", [["enrichment", "job enrichment"]], null, null],
+    ["U2-W2", "Unit 2: Motivation & Job Design", "Find a word in the text which means: 2. result — ______.", [["outcome"]], null, null],
+    ["U2-W3", "Unit 2: Motivation & Job Design", "Find a word in the text which means: 3. power to make independent decisions — ______.", [["autonomy"]], null, null],
+    ["U2-W4", "Unit 2: Motivation & Job Design", "Find a word in the text which means: 4. quality of being serious, useful and important — ______.", [["significance", "task significance"]], null, null],
+    ["U2-W5", "Unit 2: Motivation & Job Design", "Find a word in the text which means: 5. making something bigger — ______.", [["enlargement", "job enlargement"]], null, null],
+    ["U2-W6", "Unit 2: Motivation & Job Design", "Find a word in the text which means: 6. piece of work that you must do as part of your job or course of study — ______.", [["assignment", "task"]], null, null],
+
+    ["U2-CL1", "Unit 2: Motivation & Job Design", "Decision-making collocation: ______ an objective.", [["achieve", "define", "establish", "fail in", "fall short of", "fulfill", "fulfil", "identify", "meet"]], ["achieve", "define", "establish", "fail in", "fall short of", "fulfill", "identify", "meet"], "Any valid verb collocating with 'an objective'."],
+
+    // Unit 3: Cross-Cultural Management
+    ["U3-H1", "Unit 3: Cross-Cultural Management", "A company's culture depends to a large extent on the country it is based in. Geert Hofstede is a world-famous expert on cultural differences. Power-distance is one of the important cultural (1) ______ that he identified.", [["dimensions"]], ["dimensions", "distant", "hierarchical", "high-power distance", "low-power distance", "accessible", "remote"], null],
+    ["U3-H2", "Unit 3: Cross-Cultural Management", "Sweden is a(2) ______ culture.", [["low-power distance", "low power distance"]], ["dimensions", "distant", "hierarchical", "high-power distance", "low-power distance", "accessible", "remote"], null],
+    ["U3-H3", "Unit 3: Cross-Cultural Management", "Managers are (3) ______ and approachable and there is a tradition of employees being involved in decision-making as part of a team of equals - everyone's opinion is treated equally.", [["accessible"]], ["dimensions", "distant", "hierarchical", "high-power distance", "low-power distance", "accessible", "remote"], null],
+    ["U3-H4", "Unit 3: Cross-Cultural Management", "France is a (4) ______ culture. Managers are usually more distant and remote.", [["high-power distance", "hierarchical"]], ["dimensions", "distant", "hierarchical", "high-power distance", "low-power distance", "accessible", "remote"], null],
+    ["U3-H5", "Unit 3: Cross-Cultural Management", "Employees may feel quite (5) ______ from their managers and show a lot of deference - respect - to them, following decisions but not participating in them.", [["distant", "remote"]], ["dimensions", "distant", "hierarchical", "high-power distance", "low-power distance", "accessible", "remote"], null],
+    ["U3-H6", "Unit 3: Cross-Cultural Management", "This Swedish company is not very (6) ______, with only three management layers - different levels.", [["hierarchical"]], ["dimensions", "distant", "hierarchical", "high-power distance", "low-power distance", "accessible", "remote"], null],
+    ["U3-H7", "Unit 3: Cross-Cultural Management", "Deference and distance may be shown in language. Some languages have many (7) ______ that you use to indicate how familiar you are with someone. In English, whether first names or surnames are used can show distance.", [["forms of address"]], ["dimensions", "distant", "hierarchical", "high-power distance", "low-power distance", "accessible", "remote", "forms of address"], null],
+
+    ["U3-D1", "Unit 3: Cross-Cultural Management", "1. An invented word combining worldwide and regional concerns is ______.", [["glocalization"]], ["collectivist", "compromise", "confrontation", "connections", "eye contact", "glocalization", "improvise", "interrupt", "intuition", "logic", "lose face", "status"], null],
+    ["U3-D2", "Unit 3: Cross-Cultural Management", "2. Thought based on reason and judgement rather than feelings and emotions is ______.", [["logic"]], ["collectivist", "compromise", "confrontation", "connections", "eye contact", "glocalization", "improvise", "interrupt", "intuition", "logic", "lose face", "status"], null],
+    ["U3-D3", "Unit 3: Cross-Cultural Management", "3. A face-to-face disagreement or argument is a ______.", [["confrontation"]], ["collectivist", "compromise", "confrontation", "connections", "eye contact", "glocalization", "improvise", "interrupt", "intuition", "logic", "lose face", "status"], null],
+    ["U3-D4", "Unit 3: Cross-Cultural Management", "4. Reducing demands or changing opinions in order to agree is to ______.", [["compromise"]], ["collectivist", "compromise", "confrontation", "connections", "eye contact", "glocalization", "improvise", "interrupt", "intuition", "logic", "lose face", "status"], null],
+    ["U3-D5", "Unit 3: Cross-Cultural Management", "5. Understanding or knowing without consciously using reason is ______.", [["intuition"]], ["collectivist", "compromise", "confrontation", "connections", "eye contact", "glocalization", "improvise", "interrupt", "intuition", "logic", "lose face", "status"], null],
+    ["U3-D6", "Unit 3: Cross-Cultural Management", "6. People of influence or importance with whom you are associated are ______.", [["connections"]], ["collectivist", "compromise", "confrontation", "connections", "eye contact", "glocalization", "improvise", "interrupt", "intuition", "logic", "lose face", "status"], null],
+    ["U3-D7", "Unit 3: Cross-Cultural Management", "7. To do something when necessary without having already planned it is to ______.", [["improvise"]], ["collectivist", "compromise", "confrontation", "connections", "eye contact", "glocalization", "improvise", "interrupt", "intuition", "logic", "lose face", "status"], null],
+    ["U3-D8", "Unit 3: Cross-Cultural Management", "8. Respect, prestige or importance given to someone is ______.", [["status"]], ["collectivist", "compromise", "confrontation", "connections", "eye contact", "glocalization", "improvise", "interrupt", "intuition", "logic", "lose face", "status"], null],
+    ["U3-D9", "Unit 3: Cross-Cultural Management", "9. Believing that the group is more important than the individual is ______.", [["collectivist"]], ["collectivist", "compromise", "confrontation", "connections", "eye contact", "glocalization", "improvise", "interrupt", "intuition", "logic", "lose face", "status"], null],
+    ["U3-D10", "Unit 3: Cross-Cultural Management", "10. To be humiliated or disrespected in public is to ______.", [["lose face"]], ["collectivist", "compromise", "confrontation", "connections", "eye contact", "glocalization", "improvise", "interrupt", "intuition", "logic", "lose face", "status"], null],
+    ["U3-D11", "Unit 3: Cross-Cultural Management", "11. To cut into someone else's turn to speak is to ______.", [["interrupt"]], ["collectivist", "compromise", "confrontation", "connections", "eye contact", "glocalization", "improvise", "interrupt", "intuition", "logic", "lose face", "status"], null],
+    ["U3-D12", "Unit 3: Cross-Cultural Management", "12. Looking directly at the people you are talking or listening to is ______.", [["eye contact"]], ["collectivist", "compromise", "confrontation", "connections", "eye contact", "glocalization", "improvise", "interrupt", "intuition", "logic", "lose face", "status"], null],
+
+    // Unit 4: Production & Operations
+    ["U4-O1", "Unit 4: Production & Operations", "1. Unless our supplier reduces its ______, we will have to radically change the way we operate. (the length of time that lapses between placing an order for something and receiving it)", [["lead time"]], ["assembly", "capacity", "finished", "lead", "manufacturing", "offshore", "optimum", "planned", "product", "purchasing", "random", "raw", "resource", "supply", "zero"], null],
+    ["U4-O2", "Unit 4: Production & Operations", "2. The recession has led to a drop in overall ______, which means that we will have to reduce output on some of our less popular lines. (the quantity of goods or services which can be bought by a group of people, a sector, an organization, etc)", [["purchasing power"]], ["assembly", "capacity", "finished", "lead", "manufacturing", "offshore", "optimum", "planned", "product", "purchasing", "random", "raw", "resource", "supply", "zero"], null],
+    ["U4-O3", "Unit 4: Production & Operations", "3. We are currently operating at ______, which means that we can afford to keep prices lower for our clients. (the most efficient level of production or output, with the result that production costs are kept to a minimum)", [["optimum capacity"]], ["assembly", "capacity", "finished", "lead", "manufacturing", "offshore", "optimum", "planned", "product", "purchasing", "random", "raw", "resource", "supply", "zero"], null],
+    ["U4-O4", "Unit 4: Production & Operations", "4. She works on an ______ in a factory that makes electronic goods. (a production system where a product moves slowly through a factory as new parts are added to it)", [["assembly line"]], ["assembly", "capacity", "finished", "lead", "manufacturing", "offshore", "optimum", "planned", "product", "purchasing", "random", "raw", "resource", "supply", "zero"], null],
+    ["U4-O5", "Unit 4: Production & Operations", "5. We do not allow visitors to come onto the factory floor, but you can view our range of ______ in the showroom. (complete products that are ready to sell)", [["finished goods"]], ["assembly", "capacity", "finished", "lead", "manufacturing", "offshore", "optimum", "planned", "product", "purchasing", "random", "raw", "resource", "supply", "zero"], null],
+    ["U4-O6", "Unit 4: Production & Operations", "6. The company had to put out a ______ to its customers when several potentially dangerous faults were discovered. (the removal from sale of an item that might be dangerous to the people who have bought it)", [["product recall"]], ["assembly", "capacity", "finished", "lead", "manufacturing", "offshore", "optimum", "planned", "product", "purchasing", "random", "raw", "resource", "supply", "zero"], null],
+    ["U4-O7", "Unit 4: Production & Operations", "7. We will be unable to compete successfully in the domestic market unless we reduce our costs by taking advantage of ______. (the manufacture of goods in another country for import to the domestic market)", [["offshore production"]], ["assembly", "capacity", "finished", "lead", "manufacturing", "offshore", "optimum", "planned", "product", "purchasing", "random", "raw", "resource", "supply", "zero"], null],
+    ["U4-O8", "Unit 4: Production & Operations", "8. Our company builds ______ into most of its electronic products, so that our customers are forced or obliged to update them more often. (designing products so that they have a limited lifespan and so need to be replaced more often)", [["planned obsolescence"]], ["assembly", "capacity", "finished", "lead", "manufacturing", "offshore", "optimum", "planned", "product", "purchasing", "random", "raw", "resource", "supply", "zero"], null],
+    ["U4-O9", "Unit 4: Production & Operations", "9. We make packaging for frozen food, and are an important part of the ______ for the industry. (the manufacturers, wholesalers, distributors, etc, who make, deliver and sell products to customers)", [["supply chain"]], ["assembly", "capacity", "finished", "lead", "manufacturing", "offshore", "optimum", "planned", "product", "purchasing", "random", "raw", "resource", "supply", "zero"], null],
+    ["U4-O10", "Unit 4: Production & Operations", "10. None of our products are allowed to leave the factory unless there are ______ present. (having no faults)", [["zero defects"]], ["assembly", "capacity", "finished", "lead", "manufacturing", "offshore", "optimum", "planned", "product", "purchasing", "random", "raw", "resource", "supply", "zero"], null],
+    ["U4-O11", "Unit 4: Production & Operations", "11. Without effective ______ we will not be able to produce enough goods to keep up with demand. (assigning people and machines to projects in a way that optimises production and results)", [["resource allocation"]], ["assembly", "capacity", "finished", "lead", "manufacturing", "offshore", "optimum", "planned", "product", "purchasing", "random", "raw", "resource", "supply", "zero"], null],
+    ["U4-O12", "Unit 4: Production & Operations", "12. The manufacture of most items relies on a reliable source of ______ such as wood, iron ore or crude petroleum. (basic items which have to be treated in some way before they can be used)", [["raw materials"]], ["assembly", "capacity", "finished", "lead", "manufacturing", "offshore", "optimum", "planned", "product", "purchasing", "random", "raw", "resource", "supply", "zero"], null],
+    ["U4-O13", "Unit 4: Production & Operations", "13. If ______ can be kept to a minimum, we can keep market prices at a minimum. (the money needed to make a product)", [["manufacturing costs"]], ["assembly", "capacity", "finished", "lead", "manufacturing", "offshore", "optimum", "planned", "product", "purchasing", "random", "raw", "resource", "supply", "zero"], null],
+    ["U4-O14", "Unit 4: Production & Operations", "14. We don't check every item before we send it for sale. We usually find that ______ gives us a good idea of quality. (testing a few items from one batch of products before they are sent for sale)", [["random sampling"]], ["assembly", "capacity", "finished", "lead", "manufacturing", "offshore", "optimum", "planned", "product", "purchasing", "random", "raw", "resource", "supply", "zero"], null],
+    ["U4-O15", "Unit 4: Production & Operations", "15. Our company takes ______ very seriously: we never start a project without working out how many people it will need, and the equipment they will require. (measuring the amount of work that can be done within a certain amount of time, and how many people, machines, etc, it will need)", [["capacity planning"]], ["assembly", "capacity", "finished", "lead", "manufacturing", "offshore", "optimum", "planned", "product", "purchasing", "random", "raw", "resource", "supply", "zero"], null],
+
+    ["U4-P1", "Unit 4: Production & Operations", "1. In a continuous process there is a network of complex, capital-intensive machinery through which WIP flows without interruption. One example would be ______.", [["steel making", "steelmaking"]], ["steel making", "an automobile plant", "clothing manufacture", "aircraft manufacture", "construction of a building"], null],
+    ["U4-P2", "Unit 4: Production & Operations", "2. In a mass process, there is an assembly line where WIP moves along the line past workstations carrying out fixed operations. One example would be ______.", [["an automobile plant", "automobile plant"]], ["steel making", "an automobile plant", "clothing manufacture", "aircraft manufacture", "construction of a building"], null],
+    ["U4-P3", "Unit 4: Production & Operations", "3. In a batch process, machinery and equipment are located in 'cells' around the plant, and WIP moves in groups to different cells; in each cell a variety of specialized operations can be carried out. One example would be ______.", [["clothing manufacture"]], ["steel making", "an automobile plant", "clothing manufacture", "aircraft manufacture", "construction of a building"], null],
+    ["U4-P4", "Unit 4: Production & Operations", "4. In job production, there is a fixed position layout where the WIP does not move, instead operations are scheduled in sequence on it. One example would be ______.", [["aircraft manufacture"]], ["steel making", "an automobile plant", "clothing manufacture", "aircraft manufacture", "construction of a building"], null],
+    ["U4-P5", "Unit 4: Production & Operations", "5. In a large-scale project, the WIP is often off-site, or at the Customer's own premises. One example would be ______.", [["construction of a building"]], ["steel making", "an automobile plant", "clothing manufacture", "aircraft manufacture", "construction of a building"], null],
+
+    // Unit 5: Logistics & Supply Chain
+    ["U5-WF1", "Unit 5: Logistics & Supply Chain", "Order in manufacturing supply chain workflow — Step 1 (Sales & Marketing): The sales department identifies a need for a product, and tells the marketing department about it. Step 2: The marketing department researches the project, and forwards a detailed business plan to the ______.", [["business unit manager"]], null, "Enter the role that receives the business plan in Step 2."],
+    ["U5-WF2", "Unit 5: Logistics & Supply Chain", "Order in manufacturing supply chain workflow — Step 4: The plan is approved and passed to the ______ to prepare and implement the manufacturing process.", [["analysts"]], null, "Enter who prepares and implements the manufacturing process in Step 4."],
+    ["U5-WF3", "Unit 5: Logistics & Supply Chain", "Order in manufacturing supply chain workflow — Step 5: The analysts pass details of raw materials and components to ______.", [["purchasing"]], null, "Enter the department in Step 5."],
+    ["U5-WF4", "Unit 5: Logistics & Supply Chain", "Order in manufacturing supply chain workflow — Step 6: The purchasing, ______ and ______ departments plan the purchase of materials and their delivery to the manufacturing plant.", [["logistics", "transport"]], null, "Two departments in Step 6."],
+    ["U5-WF5", "Unit 5: Logistics & Supply Chain", "Order in manufacturing supply chain workflow — Step 7: ______ receive orders and despatch raw materials and components to the manufacturing site on agreed dates.", [["suppliers"]], null, "Who receives orders and despatches materials in Step 7?"],
+    ["U5-WF6", "Unit 5: Logistics & Supply Chain", "Order in manufacturing supply chain workflow — Step 8: The product is ______.", [["manufactured"]], null, "Past participle in Step 8."],
+    ["U5-WF7", "Unit 5: Logistics & Supply Chain", "Order in manufacturing supply chain workflow — Step 9: Finished goods are put into inventory in a ______ awaiting orders, and the company computer system is updated.", [["warehouse"]], null, "Where finished goods are stored in Step 9."],
+    ["U5-WF8", "Unit 5: Logistics & Supply Chain", "Order in manufacturing supply chain workflow — Step 10: ______ place orders through customer services.", [["customers"]], null, "Who places orders in Step 10?"],
+    ["U5-WF9", "Unit 5: Logistics & Supply Chain", "Order in manufacturing supply chain workflow — Step 11: ______ take orders and input them to the computer system.", [["customer services"]], null, "Department in Step 11."],
+    ["U5-WF10", "Unit 5: Logistics & Supply Chain", "Order in manufacturing supply chain workflow — Step 12: The order is sent to the ______.", [["warehouse"]], null, "Destination of the order in Step 12."],
+    ["U5-WF11", "Unit 5: Logistics & Supply Chain", "Order in manufacturing supply chain workflow — Step 13: The ______ company collects the consignment and delivers it to the customer.", [["transport"]], null, "Company in Step 13."],
+    ["U5-WF12", "Unit 5: Logistics & Supply Chain", "Order in manufacturing supply chain workflow — Step 14: As stock has now been used the ______ generates a request for new stock.", [["computer system"]], null, "System in Step 14."],
+    ["U5-WF13", "Unit 5: Logistics & Supply Chain", "Order in manufacturing supply chain workflow — Step 15: The ______ generates a request to the purchasing department to place new orders with the suppliers.", [["re-order process", "reorder process"]], null, "Process in Step 15."],
+
+    ["U5-T1", "Unit 5: Logistics & Supply Chain", "1. Logistics: ______.", [["d"]], ["a", "b", "c", "d", "e", "f", "g", "h"], "d) the management of the flow of goods, information and other resources, between the point of origin and the point of consumption"],
+    ["U5-T2", "Unit 5: Logistics & Supply Chain", "2. Supply chain: ______.", [["a"]], ["a", "b", "c", "d", "e", "f", "g", "h"], "a) A network of facilities that performs the function of procurement of materials, transformation of these materials into finished products, and the distribution of these products to customers"],
+    ["U5-T3", "Unit 5: Logistics & Supply Chain", "3. Logistics management: ______.", [["f"]], ["a", "b", "c", "d", "e", "f", "g", "h"], "f) that part of supply chain management, which plans, implements, and controls the flow and storage of goods between the point of origin and the point of consumption"],
+    ["U5-T4", "Unit 5: Logistics & Supply Chain", "4. Customs clearance: ______.", [["h"]], ["a", "b", "c", "d", "e", "f", "g", "h"], "h) the act of passing goods through customs so that they can enter or leave the country"],
+    ["U5-T5", "Unit 5: Logistics & Supply Chain", "5. Cargo: ______.", [["c"]], ["a", "b", "c", "d", "e", "f", "g", "h"], "c) goods carried by a ship, aircraft, or other vehicle"],
+    ["U5-T6", "Unit 5: Logistics & Supply Chain", "6. Logistician: ______.", [["g"]], ["a", "b", "c", "d", "e", "f", "g", "h"], "g) a specialist in logistics"],
+    ["U5-T7", "Unit 5: Logistics & Supply Chain", "7. Provider: ______.", [["e"]], ["a", "b", "c", "d", "e", "f", "g", "h"], "e) someone whose business is to supply a particular service or commodity"],
+    ["U5-T8", "Unit 5: Logistics & Supply Chain", "8. Reverse Logistics: ______.", [["b"]], ["a", "b", "c", "d", "e", "f", "g", "h"], "b) all operations related to the reuse of products and materials"],
+
+    ["U5-L1", "Unit 5: Logistics & Supply Chain", "Logistics text: Logistics management is an integrating function, which coordinates and optimizes all logistics activities, as well as integrating logistics activities with other functions including marketing, sales manufacturing, finance, and information ______.", [["technology"]], ["balancing", "ensuring", "linking", "negotiating", "forecasting", "handling", "selecting", "warehousing", "technology"], null],
+
+    // Unit 6: Quality & TQM
+    ["U6-T1", "Unit 6: Quality & TQM", "1. Benchmarking: ______.", [["m"]], ["k", "l", "m", "n", "o", "p"], "m) going outside the firm to see what excellent competitors are doing, and adopting the best practices"],
+    ["U6-T2", "Unit 6: Quality & TQM", "2. Defect: ______.", [["i"]], ["i", "j", "k", "l", "m", "n", "o", "p"], "i) a fault or imperfection or deficiency"],
+    ["U6-T3", "Unit 6: Quality & TQM", "3. Durability: ______.", [["n"]], ["i", "j", "k", "l", "m", "n", "o", "p"], "n) performance over a long period of time"],
+    ["U6-T4", "Unit 6: Quality & TQM", "4. Goodwill: ______.", [["k"]], ["i", "j", "k", "l", "m", "n", "o", "p"], "k) customers' satisfaction with and loyalty to a company"],
+    ["U6-T5", "Unit 6: Quality & TQM", "5. Reliability: ______.", [["o"]], ["i", "j", "k", "l", "m", "n", "o", "p"], "o) regular performance according to specification"],
+    ["U6-T6", "Unit 6: Quality & TQM", "6. To scrap: ______.", [["p"]], ["i", "j", "k", "l", "m", "n", "o", "p"], "p) to sell defective goods for the price of the recyclable materials they contain"],
+    ["U6-T7", "Unit 6: Quality & TQM", "7. Serviceability: ______.", [["l"]], ["i", "j", "k", "l", "m", "n", "o", "p"], "l) ease of maintenance and repair"],
+    ["U6-T8", "Unit 6: Quality & TQM", "8. Warranty: ______.", [["j"]], ["i", "j", "k", "l", "m", "n", "o", "p"], "j) a promise that goods will meet a certain specified quality level, or be repaired or replaced"],
+
+    ["U6-S1", "Unit 6: Quality & TQM", "1. ______ is measuring your performance against other companies that are best in class and then using the information to improve.", [["benchmarking"]], ["Leading indicators", "Lagging indicators", "Tolerance", "ISO 9000", "Nonconformance", "Six sigma", "Key performance indicators (KPI)", "Benchmarking"], null],
+    ["U6-S2", "Unit 6: Quality & TQM", "2. ______ is the amount by which a parameter (eg. size) can vary from the norm before the piece becomes a defect.", [["tolerance"]], ["Leading indicators", "Lagging indicators", "Tolerance", "ISO 9000", "Nonconformance", "Six sigma", "Key performance indicators (KPI)", "Benchmarking"], null],
+    ["U6-S3", "Unit 6: Quality & TQM", "3. ______ is a set of international standards of quality. Companies can be audited for compliance with one of the standards, and then publicly state that they're '-certified'.", [["iso 9000"]], ["Leading indicators", "Lagging indicators", "Tolerance", "ISO 9000", "Nonconformance", "Six sigma", "Key performance indicators (KPI)", "Benchmarking"], null],
+    ["U6-S4", "Unit 6: Quality & TQM", "4. ______ is when a requirement has not been met. It does not need to be a serious defect, it could be a simple mark on the surface that spoils the appearance.", [["nonconformance"]], ["Leading indicators", "Lagging indicators", "Tolerance", "ISO 9000", "Nonconformance", "Six sigma", "Key performance indicators (KPI)", "Benchmarking"], null],
+    ["U6-S5", "Unit 6: Quality & TQM", "5. ______ is the name of a well-known quality methodology. It takes a highly disciplined approach to eliminating defects in manufacturing. This term originally comes from statistics.", [["six sigma"]], ["Leading indicators", "Lagging indicators", "Tolerance", "ISO 9000", "Nonconformance", "Six sigma", "Key performance indicators (KPI)", "Benchmarking"], null],
+    ["U6-S6", "Unit 6: Quality & TQM", "6. ______ are statistical measures of how well an organization is doing in particular areas. The term is particularly common in production and operations, but is used throughout business.", [["key performance indicators (kpi)", "kpi", "key performance indicators"]], ["Leading indicators", "Lagging indicators", "Tolerance", "ISO 9000", "Nonconformance", "Six sigma", "Key performance indicators (KPI)", "Benchmarking"], null],
+    ["U6-S7", "Unit 6: Quality & TQM", "7. ______ are those that a future outcome. For example, predict levels of staff satisfaction are often a leading indicator of quality. A more motivated workforce will make fewer mistakes.", [["leading indicators"]], ["Leading indicators", "Lagging indicators", "Tolerance", "ISO 9000", "Nonconformance", "Six sigma", "Key performance indicators (KPI)", "Benchmarking"], null],
+    ["U6-S8", "Unit 6: Quality & TQM", "8. ______ are those that show a result. For example, warranty claims are a lagging indicator of quality. Fewer claims mean that earlier actions to improve quality are now working.", [["lagging indicators"]], ["Leading indicators", "Lagging indicators", "Tolerance", "ISO 9000", "Nonconformance", "Six sigma", "Key performance indicators (KPI)", "Benchmarking"], null],
+
+    ["U6-TQM1", "Unit 6: Quality & TQM", "In production and operations management, over the past few decades, there has been increasing (1) ______ on quality, as defined by the consumer, in terms of features offered, appearance, reliability, durability, serviceability, and so on.", [["stress"]], ["relationships", "aspects", "costly", "resented", "expenses", "guarantee", "variations", "permanent", "quality", "individualistic", "defects", "stress"], null],
+    ["U6-TQM2", "Unit 6: Quality & TQM", "An important concept has been Total Quality Management (TQM), according to which management should ensure that 'quality extends throughout the organization in all (2) ______ of products and services that are ______'.", [["aspects", "offered"]], ["relationships", "aspects", "costly", "resented", "expenses", "guarantee", "variations", "permanent", "quality", "individualistic", "defects", "stress"], "Two blanks: noun (plural) + verb/participle."],
+
+    // Unit 7: Marketing & Brands
+    ["U7-M1", "Unit 7: Marketing & Brands", "1. All the companies or individuals ('middlemen') involved in moving goods or services from producers to consumers: ______.", [["distribution channel"]], null, null],
+    ["U7-M2", "Unit 7: Marketing & Brands", "2. An intermediary that stocks manufacturers' goods or merchandise, and sells it to retailers and professional buyers: ______.", [["wholesaler"]], null, null],
+    ["U7-M3", "Unit 7: Marketing & Brands", "3. Dividing a market into distinct groups of buyers who have different requirements or buying habits: ______.", [["market segmentation"]], null, null],
+    ["U7-M4", "Unit 7: Marketing & Brands", "4. Making a product (appear to be) different from similar products offered by other sellers, by product differences, advertising, packaging, etc.: ______.", [["product differentiation"]], null, null],
+    ["U7-M5", "Unit 7: Marketing & Brands", "5. Possibilities of filling unsatisfied needs in sectors in which a company can profitably produce goods or services: ______.", [["market opportunities"]], null, null],
+    ["U7-M6", "Unit 7: Marketing & Brands", "6. Setting a high price for a new product, to make maximum revenue before competing products appear on the market: ______.", [["market skimming", "price skimming", "skimming"]], null, null],
+    ["U7-M7", "Unit 7: Marketing & Brands", "7. Someone who contacts existing and potential customers, and tries to persuade them to buy goods or services: ______.", [["sales representative"]], null, null],
+    ["U7-M8", "Unit 7: Marketing & Brands", "8. The attributes or characteristics of a product, such as size, shape, quality, price, reliability, etc.: ______.", [["product features"]], null, null],
+    ["U7-M9", "Unit 7: Marketing & Brands", "9. The extent to which supply or demand (the quantity produced or bought) of a product responds to changes of price: ______.", [["price elasticity"]], null, null],
+    ["U7-M10", "Unit 7: Marketing & Brands", "10. The strategy of setting a low price to try to sell a large volume and increase market share: ______.", [["market penetration", "penetration pricing"]], null, null],
+
+    ["U7-B1", "Unit 7: Marketing & Brands", "1. Brand-switcher: ______.", [["b"]], ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"], "b) a consumer who shows no loyalty to a particular brand, but changes among competing products"],
+    ["U7-B2", "Unit 7: Marketing & Brands", "2. Brand image: ______.", [["j"]], ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"], "j) the public's beliefs and perceptions about particular product"],
+    ["U7-B3", "Unit 7: Marketing & Brands", "3. Brand loyalty: ______.", [["h"]], ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"], "h) the commitment of consumers to a particular brand"],
+    ["U7-B4", "Unit 7: Marketing & Brands", "4. Free sample: ______.", [["d"]], ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"], "d) a small amount of a new product given to consumers to encourage them to try it"],
+    ["U7-B5", "Unit 7: Marketing & Brands", "5. Industrial buyer: ______.", [["e"]], ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"], "e) someone who purchases goods or services that will be used in the production or supply of other goods or services"],
+    ["U7-B6", "Unit 7: Marketing & Brands", "6. Initial trial: ______.", [["i"]], ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"], "i) the first time a consumer buys a product to see what it's like"],
+    ["U7-B7", "Unit 7: Marketing & Brands", "7. Loss leader: ______.", [["c"]], ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"], "c) a popular product sold with no profit, in order to attract customers to a store"],
+    ["U7-B8", "Unit 7: Marketing & Brands", "8. Price-conscious (adjective): ______.", [["f"]], ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"], "f) strongly influenced by the price when goods or services"],
+    ["U7-B9", "Unit 7: Marketing & Brands", "9. Purchasing cycle: ______.", [["g"]], ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"], "g) the average length of time between a consumer's repeat purchases of the same product"],
+    ["U7-B10", "Unit 7: Marketing & Brands", "10. Redeemable coupon: ______.", [["a"]], ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"], "a) a certificate offering consumers a price reduction on a particular product"],
+
+    // Unit 8: Accounting & Financial Statements
+    ["U8-A1", "Unit 8: Accounting & Financial Statements", "1. All the money received from business activities during a given period: ______.", [["income", "b"]], ["A. assets", "B. income", "C. transactions"], null],
+    ["U8-A2", "Unit 8: Accounting & Financial Statements", "2. All the money that a business spends on goods or services during a given period: ______.", [["expenditure", "b"]], ["A. debts", "B. expenditure", "C. liabilities"], null],
+    ["U8-A3", "Unit 8: Accounting & Financial Statements", "3. A financial operating plan showing expected income and expenditure: ______.", [["budget", "b"]], ["A. account", "B. budget", "C. financial statement"], null],
+    ["U8-A4", "Unit 8: Accounting & Financial Statements", "4. Anything owned by a business - cash, buildings, machines, equipment, etc.: ______.", [["asset", "assets", "a"]], ["A. asset", "B. income", "C. revenue"], null],
+    ["U8-A5", "Unit 8: Accounting & Financial Statements", "5. All the money that a company will have to pay to someone else in the future, including debts, taxes and interest payments: ______.", [["liabilities", "c"]], ["A. debts", "B. expenditure", "C. liabilities"], null],
+    ["U8-A6", "Unit 8: Accounting & Financial Statements", "6. An entry in an account, recording a payment made: ______.", [["credit", "a"]], ["A. credit", "B. debt", "C. debit"], null],
+    ["U8-A7", "Unit 8: Accounting & Financial Statements", "7. An entry in an account, recording a payment received: ______.", [["debit", "b"]], ["A. credit", "B. debit", "C. income"], null],
+    ["U8-A8", "Unit 8: Accounting & Financial Statements", "8. Adjective describing something without a material existence, which you can't touch: ______.", [["intangible", "b"]], ["A. current", "B. intangible", "C. tangible"], null],
+    ["U8-A9", "Unit 8: Accounting & Financial Statements", "9. Adjective describing a liability which has been incurred but not yet invoiced to the company: ______.", [["accrued", "a"]], ["A. accrued", "B. deferred", "C. receivable"], null],
+    ["U8-A10", "Unit 8: Accounting & Financial Statements", "10. Delayed or postponed until a later time: ______.", [["deferred", "a"]], ["A. deferred", "B. payable", "C. retained"], null],
+
+    ["U8-S1", "Unit 8: Accounting & Financial Statements", "1. Auditing: ______.", [["d"]], ["a", "b", "c", "d"], "d) checking an organization's activities or performance or examining a person's or organization's accounts to make sure that they are true and honest"],
+    ["U8-S2", "Unit 8: Accounting & Financial Statements", "2. Tax accounting: ______.", [["c"]], ["a", "b", "c", "d"], "c) preparing a person's or company's financial information in order to calculate the proportion of their profit that they must pay to their government"],
+    ["U8-S3", "Unit 8: Accounting & Financial Statements", "3. Insolvency: ______.", [["b"]], ["a", "b", "c", "d"], "b) an accountant working in this area acts for a person or company that is no longer able to pay its debts or a company whose liabilities exceed its assets"],
+    ["U8-S4", "Unit 8: Accounting & Financial Statements", "4. Forensic accounting: ______.", [["a"]], ["a", "b", "c", "d"], "a) when a company's financial records are officially checked because the illegal activity is suspected"],
+
+    ["U8-F1", "Unit 8: Accounting & Financial Statements", "1. Revenue: ______.", [["d"]], ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"], "d) income / turnover / sales / the top line"],
+    ["U8-F2", "Unit 8: Accounting & Financial Statements", "2. Cost of goods sold: ______.", [["e"]], ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"], "e) (= direct costs) includes manufacturing costs, salaries of manual (= blue-collar) workers etc."],
+    ["U8-F3", "Unit 8: Accounting & Financial Statements", "3. EBITDA: ______.", [["a"]], ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"], "a) stands for Earnings Before Interest, Tax, Depreciation and Amortization."],
+    ["U8-F4", "Unit 8: Accounting & Financial Statements", "4. Operating expenses: ______.", [["j"]], ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"], "j) (= indirect costs/overhead) include salaries of sales and office staff, marketing costs, utility bills etc."],
+    ["U8-F5", "Unit 8: Accounting & Financial Statements", "5. Retained profit: ______.", [["i"]], ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"], "i) is transferred to the Balance Sheet, where it joins the amounts from previous years."],
+    ["U8-F6", "Unit 8: Accounting & Financial Statements", "6. Intangible assets: ______.", [["h"]], ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"], "h) include patents, trademarks & 'goodwill' (reputation, contacts and expertise of companies that have been bought)."],
+    ["U8-F7", "Unit 8: Accounting & Financial Statements", "7. Inventory: ______.", [["f"]], ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"], "f) the value of raw materials & stock."],
+    ["U8-F8", "Unit 8: Accounting & Financial Statements", "8. Current assets: ______.", [["b"]], ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"], "b) may also include 'marketable securities' (= shares intended for disposal within one year)."],
+    ["U8-F9", "Unit 8: Accounting & Financial Statements", "9. Fixed assets: ______.", [["g"]], ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"], "g) may also include long-term financial investments."],
+    ["U8-F10", "Unit 8: Accounting & Financial Statements", "10. Accrued items: ______.", [["c"]], ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"], "c) are those where an expense has been incurred, but the money is not yet paid."],
+
+    // Unit 9: The Business Cycle & Economic Policy
+    ["U9-BC1", "Unit 9: The Business Cycle & Economic Policy", "1. A decline in economic activity is a ______.", [["downturn", "recession"]], ["balance of payments", "consumption", "demand", "downturn", "expectations", "gross domestic product (GDP)", "save", "supply", "upturn"], null],
+    ["U9-BC2", "Unit 9: The Business Cycle & Economic Policy", "2. An increase in economic activity is an ______.", [["upturn", "expansion", "recovery"]], ["balance of payments", "consumption", "demand", "downturn", "expectations", "gross domestic product (GDP)", "save", "supply", "upturn"], null],
+    ["U9-BC3", "Unit 9: The Business Cycle & Economic Policy", "3. Beliefs about what will happen in the future are ______.", [["expectations"]], ["balance of payments", "consumption", "demand", "downturn", "expectations", "gross domestic product (GDP)", "save", "supply", "upturn"], null],
+    ["U9-BC4", "Unit 9: The Business Cycle & Economic Policy", "4. Purchasing and using goods and services is ______.", [["consumption"]], ["balance of payments", "consumption", "demand", "downturn", "expectations", "gross domestic product (GDP)", "save", "supply", "upturn"], null],
+    ["U9-BC5", "Unit 9: The Business Cycle & Economic Policy", "5. The difference between the funds a country receives and those it pays for all international transactions is the ______.", [["balance of payments"]], ["balance of payments", "consumption", "demand", "downturn", "expectations", "gross domestic product (GDP)", "save", "supply", "upturn"], null],
+    ["U9-BC6", "Unit 9: The Business Cycle & Economic Policy", "6. The total market value of all the goods and services produced in a country during a given period is ______.", [["gross domestic product (gdp)", "gdp", "gross domestic product"]], ["balance of payments", "consumption", "demand", "downturn", "expectations", "gross domestic product (GDP)", "save", "supply", "upturn"], null],
+    ["U9-BC7", "Unit 9: The Business Cycle & Economic Policy", "7. The willingness and ability of consumers to purchase goods and services is ______.", [["demand"]], ["balance of payments", "consumption", "demand", "downturn", "expectations", "gross domestic product (GDP)", "save", "supply", "upturn"], null],
+    ["U9-BC8", "Unit 9: The Business Cycle & Economic Policy", "8. The willingness and ability of businesses to offer goods or services for sale is ______.", [["supply"]], ["balance of payments", "consumption", "demand", "downturn", "expectations", "gross domestic product (GDP)", "save", "supply", "upturn"], null],
+    ["U9-BC9", "Unit 9: The Business Cycle & Economic Policy", "9. To put money aside to spend in the future is to ______.", [["save"]], ["balance of payments", "consumption", "demand", "downturn", "expectations", "gross domestic product (GDP)", "save", "supply", "upturn"], null],
+
+    ["U9-EP1", "Unit 9: The Business Cycle & Economic Policy", "1. Equilibrium: ______.", [["c"]], ["A", "B", "C", "D", "E", "F", "G"], "C) a state of balance, for example when supply is the same as demand"],
+    ["U9-EP2", "Unit 9: The Business Cycle & Economic Policy", "2. Deficit: ______.", [["a"]], ["A", "B", "C", "D", "E", "F", "G"], "A) an amount of money that is smaller than is needed (e.g. when spending exceeds revenues)"],
+    ["U9-EP3", "Unit 9: The Business Cycle & Economic Policy", "3. Surplus: ______.", [["b"]], ["A", "B", "C", "D", "E", "F", "G"], "B) an excess: a quantity that is larger than is needed"],
+    ["U9-EP4", "Unit 9: The Business Cycle & Economic Policy", "4. Fiscal policy: ______.", [["e"]], ["A", "B", "C", "D", "E", "F", "G"], "E) government actions concerning taxation and public expenditure"],
+    ["U9-EP5", "Unit 9: The Business Cycle & Economic Policy", "5. Monetary policy: ______.", [["d"]], ["A", "B", "C", "D", "E", "F", "G"], "D) government or central bank actions concerning the rate of growth of the money in circulation"],
+    ["U9-EP6", "Unit 9: The Business Cycle & Economic Policy", "6. Money supply: ______.", [["g"]], ["A", "B", "C", "D", "E", "F", "G"], "G) the total amount of money available in an economy at a particular time"],
+    ["U9-EP7", "Unit 9: The Business Cycle & Economic Policy", "7. Keynesianism: ______.", [["f"]], ["A", "B", "C", "D", "E", "F", "G"], "F) the economic theory that government monetary and fiscal policy should stimulate business activity and increase employment in a recession"],
+
+    // Unit 10: Restructuring & Labour Market
+    ["U10-L1", "Unit 10: Restructuring & Labour Market", "1. A situation in which it is easy for companies to hire non-permanent staff is a ______.", [["flexible labour market", "flexible labor market"]], ["casual work", "contract work", "delayering", "downsizing", "flexible labour market", "job sharing", "outsourcing or contracting-out", "rationalization or restructuring", "relocation or delocalization", "rightsizing"], null],
+    ["U10-L2", "Unit 10: Restructuring & Labour Market", "2. Decreasing the number of permanent employees working for an organization is ______.", [["downsizing"]], ["casual work", "contract work", "delayering", "downsizing", "flexible labour market", "job sharing", "outsourcing or contracting-out", "rationalization or restructuring", "relocation or delocalization", "rightsizing"], null],
+    ["U10-L3", "Unit 10: Restructuring & Labour Market", "3. Using other businesses as subcontractors to supply components or services is ______.", [["outsourcing or contracting-out", "outsourcing", "contracting-out"]], ["casual work", "contract work", "delayering", "downsizing", "flexible labour market", "job sharing", "outsourcing or contracting-out", "rationalization or restructuring", "relocation or delocalization", "rightsizing"], null],
+    ["U10-L4", "Unit 10: Restructuring & Labour Market", "4. Employing two or more people on a part-time basis to perform a job normally available to one person working full time is ______.", [["job sharing"]], ["casual work", "contract work", "delayering", "downsizing", "flexible labour market", "job sharing", "outsourcing or contracting-out", "rationalization or restructuring", "relocation or delocalization", "rightsizing"], null],
+    ["U10-L5", "Unit 10: Restructuring & Labour Market", "5. Moving some of a business's activities (e.g. accounting, production) to another place or country is ______.", [["relocation or delocalization", "relocation", "delocalization"]], ["casual work", "contract work", "delayering", "downsizing", "flexible labour market", "job sharing", "outsourcing or contracting-out", "rationalization or restructuring", "relocation or delocalization", "rightsizing"], null],
+    ["U10-L6", "Unit 10: Restructuring & Labour Market", "6. Removing unproductive parts of the management hierarchy to make organizations more flexible and efficient is ______.", [["delayering"]], ["casual work", "contract work", "delayering", "downsizing", "flexible labour market", "job sharing", "outsourcing or contracting-out", "rationalization or restructuring", "relocation or delocalization", "rightsizing"], null],
+    ["U10-L7", "Unit 10: Restructuring & Labour Market", "7. Reorganizing a company, business or system in a new way to reduce costs and improve efficiency and effectiveness is ______.", [["rationalization or restructuring", "rationalisation or restructuring", "rationalization", "restructuring"]], ["casual work", "contract work", "delayering", "downsizing", "flexible labour market", "job sharing", "outsourcing or contracting-out", "rationalization or restructuring", "relocation or delocalization", "rightsizing"], null],
+    ["U10-L8", "Unit 10: Restructuring & Labour Market", "8. Temporary employment by an organization to do a specific project or piece of work is ______.", [["contract work"]], ["casual work", "contract work", "delayering", "downsizing", "flexible labour market", "job sharing", "outsourcing or contracting-out", "rationalization or restructuring", "relocation or delocalization", "rightsizing"], null],
+    ["U10-L9", "Unit 10: Restructuring & Labour Market", "9. Temporary employment that is not regular or fixed is ______.", [["casual work"]], ["casual work", "contract work", "delayering", "downsizing", "flexible labour market", "job sharing", "outsourcing or contracting-out", "rationalization or restructuring", "relocation or delocalization", "rightsizing"], null],
+    ["U10-L10", "Unit 10: Restructuring & Labour Market", "10. Another way of saying downsizing, though it could also describe increasing the size of an organization, perhaps as an attempt to correct a previous downsizing is ______.", [["rightsizing"]], ["casual work", "contract work", "delayering", "downsizing", "flexible labour market", "job sharing", "outsourcing or contracting-out", "rationalization or restructuring", "relocation or delocalization", "rightsizing"], null],
+
+    // Unit 11: International Trade & Protectionism
+    ["U11-FT1", "Unit 11: International Trade & Protectionism", "1. A cheaper copy of a product that is not marked with the producer's name: ______.", [["generic"]], ["Copyright", "dumping", "generic", "subsidize", "trademark"], null],
+    ["U11-FT2", "Unit 11: International Trade & Protectionism", "2. A name or a symbol showing that a product is made by a particular producer and which cannot be legally used by anyone else: ______.", [["trademark"]], ["Copyright", "dumping", "generic", "subsidize", "trademark"], null],
+    ["U11-FT3", "Unit 11: International Trade & Protectionism", "3. Selling unwanted goods very cheaply, usually in other countries: ______.", [["dumping"]], ["Copyright", "dumping", "generic", "subsidize", "trademark"], null],
+    ["U11-FT4", "Unit 11: International Trade & Protectionism", "4. The legal right to control the production and selling of a book, play, film, photograph, piece of music, etc.: ______.", [["copyright"]], ["Copyright", "dumping", "generic", "subsidize", "trademark"], null],
+    ["U11-FT5", "Unit 11: International Trade & Protectionism", "5. To pay part of the cost of something: ______.", [["subsidize", "subsidise"]], ["Copyright", "dumping", "generic", "subsidize", "trademark"], null],
+
+    ["U11-IT1", "Unit 11: International Trade & Protectionism", "1. Barriers to trade: ______.", [["f"]], ["a", "b", "c", "d", "e", "f", "g", "h", "i", "k", "l", "m"], "f) Obstructions to free trade, imposed by a government to safeguard national interests by reducing the competitiveness of foreign firms."],
+    ["U11-IT2", "Unit 11: International Trade & Protectionism", "2. Dumping: ______.", [["c"]], ["a", "b", "c", "d", "e", "f", "g", "h", "i", "k", "l", "m"], "c) The act of selling exports at artificially low prices, below those charged by domestic firms, and often at less than the costs of production."],
+    ["U11-IT3", "Unit 11: International Trade & Protectionism", "3. Embargo: ______.", [["e"]], ["a", "b", "c", "d", "e", "f", "g", "h", "i", "k", "l", "m"], "e) A type of trade protectionist measure banning the trade of a certain good, or banning trade with a particular country."],
+    ["U11-IT4", "Unit 11: International Trade & Protectionism", "4. Free trade: ______.", [["b"]], ["a", "b", "c", "d", "e", "f", "g", "h", "i", "k", "l", "m"], "b) International trade without any protectionist barriers between countries."],
+    ["U11-IT5", "Unit 11: International Trade & Protectionism", "5. Globalization: ______.", [["g"]], ["a", "b", "c", "d", "e", "f", "g", "h", "i", "k", "l", "m"], "g) The process by which the world's economies become increasingly interdependent and interconnected."],
+    ["U11-IT6", "Unit 11: International Trade & Protectionism", "6. Infant industries: ______.", [["m"]], ["a", "b", "c", "d", "e", "f", "g", "h", "i", "k", "l", "m"], "m) New, unestablished businesses that need protection from foreign competitors."],
+    ["U11-IT7", "Unit 11: International Trade & Protectionism", "7. International trade: ______.", [["l"]], ["a", "b", "c", "d", "e", "f", "g", "h", "i", "k", "l", "m"], "l) The exchange of goods and services beyond national borders."],
+    ["U11-IT8", "Unit 11: International Trade & Protectionism", "8. A multinational corporation (MNC): ______.", [["h"]], ["a", "b", "c", "d", "e", "f", "g", "h", "i", "k", "l", "m"], "h) An organization that operates in two or more countries."],
+    ["U11-IT9", "Unit 11: International Trade & Protectionism", "9. Protection: ______.", [["i"]], ["a", "b", "c", "d", "e", "f", "g", "h", "i", "k", "l", "m"], "i) The use of trade barriers to safeguard a country from excessive international trade and foreign competition."],
+    ["U11-IT10", "Unit 11: International Trade & Protectionism", "10. Quota: ______.", [["a"]], ["a", "b", "c", "d", "e", "f", "g", "h", "i", "k", "l", "m"], "a) A type of protectionist measure that sets a numerical limit on the imports allowed into a country over a specified time period."],
+    ["U11-IT11", "Unit 11: International Trade & Protectionism", "11. Subsidies: ______.", [["k"]], ["a", "b", "c", "d", "e", "f", "g", "h", "i", "k", "l", "m"], "k) Financial support from the government to lower the production costs of domestic firms, thereby improving their competitiveness."],
+    ["U11-IT12", "Unit 11: International Trade & Protectionism", "12. Tariffs: ______.", [["d"]], ["a", "b", "c", "d", "e", "f", "g", "h", "i", "k", "l", "m"], "d) Import taxes imposed on foreign goods and services."],
+
+    ["U11-TR1", "Unit 11: International Trade & Protectionism", "1. Trade in goods: ______.", [["k"]], ["A", "B", "C", "D", "E", "F", "G", "H", "I", "K", "L", "M"], "K) visible trade (GB) or merchandise trade (US)"],
+    ["U11-TR2", "Unit 11: International Trade & Protectionism", "2. Trade in services (banking, insurance, tourism, and so on): ______.", [["h"]], ["A", "B", "C", "D", "E", "F", "G", "H", "I", "K", "L", "M"], "H) invisible imports and exports"],
+    ["U11-TR3", "Unit 11: International Trade & Protectionism", "3. Direct exchanges of goods, without the use of money: ______.", [["l"]], ["A", "B", "C", "D", "E", "F", "G", "H", "I", "K", "L", "M"], "L) barter or counter-trade"],
+    ["U11-TR4", "Unit 11: International Trade & Protectionism", "4. The difference between what a country receives and pays for its exports and imports of goods: ______.", [["g"]], ["A", "B", "C", "D", "E", "F", "G", "H", "I", "K", "L", "M"], "G) balance of trade"],
+    ["U11-TR5", "Unit 11: International Trade & Protectionism", "5. The difference between a country's total earnings from exports and its total expenditure on imports: ______.", [["d"]], ["A", "B", "C", "D", "E", "F", "G", "H", "I", "K", "L", "M"], "D) balance of payments"],
+    ["U11-TR6", "Unit 11: International Trade & Protectionism", "6. The (impossible) situation in which a country is completely self-sufficient and has no foreign trade: ______.", [["a"]], ["A", "B", "C", "D", "E", "F", "G", "H", "I", "K", "L", "M"], "A) autarky"],
+    ["U11-TR7", "Unit 11: International Trade & Protectionism", "7. A positive balance of trade or payments: ______.", [["f"]], ["A", "B", "C", "D", "E", "F", "G", "H", "I", "K", "L", "M"], "F) surplus"],
+    ["U11-TR8", "Unit 11: International Trade & Protectionism", "8. A negative balance of trade or payments: ______.", [["b"]], ["A", "B", "C", "D", "E", "F", "G", "H", "I", "K", "L", "M"], "B) deficit"],
+    ["U11-TR9", "Unit 11: International Trade & Protectionism", "9. Selling goods abroad at (or below) cost price: ______.", [["e"]], ["A", "B", "C", "D", "E", "F", "G", "H", "I", "K", "L", "M"], "E) dumping"],
+    ["U11-TR10", "Unit 11: International Trade & Protectionism", "10. Imposing trade barriers in order to restrict imports: ______.", [["m"]], ["A", "B", "C", "D", "E", "F", "G", "H", "I", "K", "L", "M"], "M) protectionism"],
+    ["U11-TR11", "Unit 11: International Trade & Protectionism", "11. Taxes charged on imports: ______.", [["i"]], ["A", "B", "C", "D", "E", "F", "G", "H", "I", "K", "L", "M"], "I) tariffs"],
+    ["U11-TR12", "Unit 11: International Trade & Protectionism", "12. Quantitative limits on the import of particular products or commodities: ______.", [["c"]], ["A", "B", "C", "D", "E", "F", "G", "H", "I", "K", "L", "M"], "C) quotas"]
+  ];
+
+  const STORAGE_KEY = "studymate_bs_gapfill_v2";
+  const NAV_PAGE_SIZE = 40;
+  const KEY_TERMS = window.STUDYMATE_KEY_TERMS;
+  if (!Array.isArray(KEY_TERMS)) {
+    throw new Error("Keyterms data could not be loaded.");
+  }
+  const KEY_TERM_NAMES = new Set(KEY_TERMS.map(function (entry) { return entry[0]; }));
+  const KEY_TERM_BY_NAME = new Map(KEY_TERMS.map(function (entry) { return [entry[0], entry]; }));
+  const KEY_TERM_UNITS = [
+    "Unit 1: Management & Organization",
+    "Unit 2: Motivation & Job Design",
+    "Unit 3: Cross-Cultural Management",
+    "Unit 4: Production & Operations",
+    "Unit 5: Logistics & Supply Chain",
+    "Unit 6: Quality & TQM",
+    "Unit 7: Marketing & Brands",
+    "Unit 8: Accounting & Financial Statements",
+    "Unit 9: The Business Cycle & Economic Policy",
+    "Unit 10: Restructuring & Labour Market",
+    "Unit 11: International Trade & Protectionism"
+  ];
+
+  function hydrateQuestions(rawList) {
+    return rawList.map(function (item) {
+      return {
+        id: item[0],
+        unit: item[1],
+        prompt: item[2],
+        answers: item[3],
+        wordbank: item[4] || null,
+        hint: item[5] || null
+      };
+    });
+  }
+
+  function loadState() {
+    const fallback = {
+      customQuestions: [],
+      results: {},
+      attempts: {},
+      flagged: {},
+      keyTermFirstResults: {},
+      keyTermSession: null,
+      streak: 0,
+      shuffled: false,
+      shuffleOrder: [],
+      unitFilter: "ALL",
+      statusFilter: "ALL",
+      currentId: null,
+      navPage: 0
+    };
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return fallback;
+      const parsed = JSON.parse(saved);
+      const savedFirstResults = parsed.keyTermFirstResults && typeof parsed.keyTermFirstResults === "object"
+        ? parsed.keyTermFirstResults
+        : {};
+      const keyTermFirstResults = {};
+      Object.keys(savedFirstResults).forEach(function (term) {
+        const result = savedFirstResults[term];
+        if (KEY_TERM_NAMES.has(term) && (result === "correct" || result === "incorrect")) {
+          keyTermFirstResults[term] = result;
+        }
+      });
+      return Object.assign({}, fallback, parsed, {
+        customQuestions: Array.isArray(parsed.customQuestions) ? parsed.customQuestions : [],
+        results: parsed.results && typeof parsed.results === "object" ? parsed.results : {},
+        attempts: parsed.attempts && typeof parsed.attempts === "object" ? parsed.attempts : {},
+        flagged: parsed.flagged && typeof parsed.flagged === "object" ? parsed.flagged : {},
+        keyTermFirstResults: keyTermFirstResults,
+        keyTermSession: parsed.keyTermSession &&
+          Array.isArray(parsed.keyTermSession.items) &&
+          Array.isArray(parsed.keyTermSession.queue) &&
+          parsed.keyTermSession.status === "active"
+          ? {
+            items: parsed.keyTermSession.items.filter(function (term) { return KEY_TERM_NAMES.has(term); }),
+            queue: parsed.keyTermSession.queue.filter(function (term) { return KEY_TERM_NAMES.has(term); }),
+            retryQueue: Array.isArray(parsed.keyTermSession.retryQueue)
+              ? parsed.keyTermSession.retryQueue.filter(function (term) { return KEY_TERM_NAMES.has(term); })
+              : [],
+            completed: Array.isArray(parsed.keyTermSession.completed)
+              ? parsed.keyTermSession.completed.filter(function (term) { return KEY_TERM_NAMES.has(term); })
+              : [],
+            label: String(parsed.keyTermSession.label || "Saved session"),
+            attempts: Number(parsed.keyTermSession.attempts) || 0,
+            awaitingAdvance: !!parsed.keyTermSession.awaitingAdvance,
+            status: "active"
+          }
+          : null
+      });
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  let state = loadState();
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      // Ignore storage quota errors
+    }
+  }
+
+  function getAllQuestions() {
+    return hydrateQuestions(RAW_QUESTIONS).concat(state.customQuestions || []);
+  }
+
+  function normalizeText(str) {
+    return String(str || "")
+      .toLowerCase()
+      .replace(/[’']/g, "'")
+      .replace(/\s+/g, " ")
+      .replace(/^[a-z]\)\s*/i, "")
+      .trim();
+  }
+
+  function isGapCorrect(userVal, acceptedList) {
+    const normUser = normalizeText(userVal);
+    if (!normUser) return false;
+    return acceptedList.some(function (cand) {
+      const normCand = normalizeText(cand);
+      if (normUser === normCand) return true;
+      // Allow matching letter option if candidate is e.g. "A. assets"
+      const dotMatch = normCand.match(/^[a-z]\.\s*(.+)$/);
+      if (dotMatch && normUser === normalizeText(dotMatch[1])) return true;
+      return false;
+    });
+  }
+
+  function getFilteredQuestions() {
+    const all = getAllQuestions();
+    let orderedIds = all.map(function (q) { return q.id; });
+    if (state.shuffled && Array.isArray(state.shuffleOrder) && state.shuffleOrder.length) {
+      const idSet = new Set(orderedIds);
+      const validSaved = state.shuffleOrder.filter(function (id) { return idSet.has(id); });
+      const missing = orderedIds.filter(function (id) { return !validSaved.includes(id); });
+      orderedIds = validSaved.concat(missing);
+    }
+    const byId = new Map(all.map(function (q) { return [q.id, q]; }));
+    return orderedIds
+      .map(function (id) { return byId.get(id); })
+      .filter(function (q) {
+        if (!q) return false;
+        if (state.unitFilter !== "ALL" && q.unit !== state.unitFilter) return false;
+        const st = state.results[q.id];
+        if (state.statusFilter === "UNANSWERED" && st) return false;
+        if (state.statusFilter === "CORRECT" && st !== "correct") return false;
+        if (state.statusFilter === "INCORRECT" && st !== "incorrect") return false;
+        if (state.statusFilter === "FLAGGED" && !state.flagged[q.id]) return false;
+        return true;
+      });
+  }
+
+  // DOM references
+  const pageTitle = document.getElementById("pageTitle");
+  const totalQuestionsPill = document.getElementById("totalQuestionsPill");
+  const streakNum = document.getElementById("streakNum");
+  const streakFill = document.getElementById("streakFill");
+  const streakGoalText = document.getElementById("streakGoalText");
+  const mistakesBadge = document.getElementById("mistakesBadge");
+  const unitFilter = document.getElementById("unitFilter");
+  const statusFilter = document.getElementById("statusFilter");
+  const shuffleBtn = document.getElementById("shuffleBtn");
+  const filteredCountText = document.getElementById("filteredCountText");
+
+  const practiceView = document.getElementById("practiceView");
+  const mistakesView = document.getElementById("mistakesView");
+  const keyTermsView = document.getElementById("keyTermsView");
+  const mistakesList = document.getElementById("mistakesList");
+
+  const qUnitBadge = document.getElementById("qUnitBadge");
+  const qMetaRight = document.getElementById("qMetaRight");
+  const qProgressFill = document.getElementById("qProgressFill");
+  const qPrompt = document.getElementById("qPrompt");
+  const qHint = document.getElementById("qHint");
+  const wordbankStrip = document.getElementById("wordbankStrip");
+  const inputsStack = document.getElementById("inputsStack");
+  const wordCombinationSet = document.getElementById("wordCombinationSet");
+  const setWordbank = document.getElementById("setWordbank");
+  const setQuestions = document.getElementById("setQuestions");
+  const feedbackBox = document.getElementById("feedbackBox");
+  const qIndexLabel = document.getElementById("qIndexLabel");
+
+  const checkBtn = document.getElementById("checkBtn");
+  const revealBtn = document.getElementById("revealBtn");
+  const retryBtn = document.getElementById("retryBtn");
+  const flagBtn = document.getElementById("flagBtn");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+
+  const navScoreText = document.getElementById("navScoreText");
+  const navPageBar = document.getElementById("navPageBar");
+  const navPrevPage = document.getElementById("navPrevPage");
+  const navNextPage = document.getElementById("navNextPage");
+  const navPageLabel = document.getElementById("navPageLabel");
+  const numGrid = document.getElementById("numGrid");
+
+  const addModal = document.getElementById("addModal");
+  const customUnit = document.getElementById("customUnit");
+  const addQuestionForm = document.getElementById("addQuestionForm");
+
+  const keyTermsCount = document.getElementById("keyTermsCount");
+  const keyTermsSetup = document.getElementById("keyTermsSetup");
+  const keyTermsSessionView = document.getElementById("keyTermsSession");
+  const keyTermsDone = document.getElementById("keyTermsDone");
+  const keyTermsSetupForm = document.getElementById("keyTermsSetupForm");
+  const keyTermsMode = document.getElementById("keyTermsMode");
+  const keyTermsLearningStatus = document.getElementById("keyTermsLearningStatus");
+  const keyTermsLearningStatusField = document.getElementById("keyTermsLearningStatusField");
+  const keyTermsUnit = document.getElementById("keyTermsUnit");
+  const keyTermsUnitField = document.getElementById("keyTermsUnitField");
+  const keyTermsCountField = document.getElementById("keyTermsCountField");
+  const keyTermsRandomCount = document.getElementById("keyTermsRandomCount");
+  const keyTermsCategoryField = document.getElementById("keyTermsCategoryField");
+  const keyTermsCategory = document.getElementById("keyTermsCategory");
+  const keyTermsAvailableCount = document.getElementById("keyTermsAvailableCount");
+  const keyTermsStartBtn = document.getElementById("keyTermsStartBtn");
+  const keyTermsCorrectCount = document.getElementById("keyTermsCorrectCount");
+  const keyTermsIncorrectCount = document.getElementById("keyTermsIncorrectCount");
+  const keyTermsUnstudiedCount = document.getElementById("keyTermsUnstudiedCount");
+  const keyTermsResumePanel = document.getElementById("keyTermsResumePanel");
+  const keyTermsResumeText = document.getElementById("keyTermsResumeText");
+  const keyTermsResumeBtn = document.getElementById("keyTermsResumeBtn");
+  const keyTermsIndex = document.getElementById("keyTermsIndex");
+  const keyTermsRemaining = document.getElementById("keyTermsRemaining");
+  const keyTermsProgress = document.getElementById("keyTermsProgress");
+  const keyTermsDefinition = document.getElementById("keyTermsDefinition");
+  const keyTermsAnswerForm = document.getElementById("keyTermsAnswerForm");
+  const keyTermsAnswerInput = document.getElementById("keyTermsAnswerInput");
+  const keyTermsSubmitBtn = document.getElementById("keyTermsSubmitBtn");
+  const keyTermsFeedback = document.getElementById("keyTermsFeedback");
+  const keyTermsFeedbackIcon = document.getElementById("keyTermsFeedbackIcon");
+  const keyTermsFeedbackTitle = document.getElementById("keyTermsFeedbackTitle");
+  const keyTermsFeedbackMessage = document.getElementById("keyTermsFeedbackMessage");
+  const keyTermsCorrectAnswerWrap = document.getElementById("keyTermsCorrectAnswerWrap");
+  const keyTermsCorrectAnswer = document.getElementById("keyTermsCorrectAnswer");
+  const keyTermsPauseBtn = document.getElementById("keyTermsPauseBtn");
+  const keyTermsSessionSummary = document.getElementById("keyTermsSessionSummary");
+  const keyTermsChooseGroupBtn = document.getElementById("keyTermsChooseGroupBtn");
+
+  let activeFeedback = null; // { type: 'ok'|'err'|'info', title: string, detail: string }
+  let activeView = "practice";
+  let keyTermFeedback = null;
+  let keyTermTransitioning = false;
+  const wordCombinationDrafts = {};
+
+  function populateUnitOptions() {
+    const all = getAllQuestions();
+    const units = Array.from(new Set(all.map(function (q) { return q.unit; })));
+    const prevFilter = state.unitFilter;
+    unitFilter.innerHTML = '<option value="ALL">All units</option>' + units.map(function (u) {
+      return '<option value="' + escapeHtml(u) + '">' + escapeHtml(u) + "</option>";
+    }).join("");
+    unitFilter.value = units.includes(prevFilter) ? prevFilter : "ALL";
+    state.unitFilter = unitFilter.value;
+
+    customUnit.innerHTML = units.map(function (u) {
+      return '<option value="' + escapeHtml(u) + '">' + escapeHtml(u) + "</option>";
+    }).join("");
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function getKeyTermUnit(entry) {
+    const text = (entry[0] + " " + entry[1]).toLowerCase();
+    if (/\b(international trade|free trade|trade barriers?|tariffs?|quotas?|embargo|protectionism|dumping|absolute advantage|comparative advantage|infant industry|strategic industry|gatt|autarky|barter|counter-trade|visible trade|invisible trade|exw|fas|fob|cfr|cif|ddp|customs clearance|balance of trade|balance of payments|foreign trade|subsidy)\b/.test(text)) return KEY_TERM_UNITS[10];
+    if (/\b(business cycle|gdp|expansion|recession|depression|slump|peak|trough|recovery|boom|potential output|output gap|endogenous|exogenous|schumpeter|keynes|monetarism|fiscal policy|monetary policy|deficit|surplus|interest rate|bull market|bear market|unemployment)\b/.test(text)) return KEY_TERM_UNITS[8];
+    if (/\b(accounting|bookkeeping|balance sheet|income statement|cash flow statement|cost accounting|tax accounting|management accounting|creative accounting|forensic accounting|insolvency|revenue|turnover|cost of goods sold|operating expenses|ebitda|retained profit|intangible assets|current assets|fixed assets|accrued items|liquidity ratio|debit|credit|auditing|financial records)\b/.test(text)) return KEY_TERM_UNITS[7];
+    if (/\b(marketing|market|advertis|4ps|product life cycle|product placement|product positioning|market research|price elasticity|wholesaler|demographics|focus groups?|media plan|brand|loss leader|coupon|purchasing cycle|target market|usp|sponsorship|point-of-sale|endorse)\b/.test(text)) return KEY_TERM_UNITS[6];
+    if (/\b(quality|product recall|defect|serviceability|durability|reliability|warranty|tolerance|iso 9000|nonconformance|six sigma|kpi|indicators|design-for-manufacture|supplier capability|quality circles?|benchmarking|scrap|failure|zero defects|internal customer|quality chain|crosby)\b/.test(text)) return KEY_TERM_UNITS[5];
+    if (/\b(logistics|supply chain|inbound|outbound|reverse logistics|materials handling|cargo|logistician|warehous|transportation|freight|customs clearance|wal-mart|friedman metaphors)\b/.test(text)) return KEY_TERM_UNITS[4];
+    if (/\b(production|manufactur|plant|overproduction|inventor|lean|job production|batch production|flow production|just-in-time|jit|kaizen|cell production|waste|capacity|lead time|make or buy|raw materials|factory|processing|machinery|opportunity cost|seven wastes|7 wastes)\b/.test(text)) return KEY_TERM_UNITS[3];
+    if (/\b(culture|cultural|glocalization|lewis model|linear-active|multi-active|reactive cultures?|universalist|particularist|context|power distance|lose face|collectivist|deference|compromise|confrontation|intuition|improvise|eye contact|trompenaars)\b/.test(text)) return KEY_TERM_UNITS[2];
+    if (/\b(motivat|job satisfaction|job rotation|job enlargement|job enrichment|theory x|theory y|maslow|herzberg|hygiene factors?|motivators|autonomy|feedback|task identity|task significance|skill variety|boring jobs|factory a case|reward)\b/.test(text)) return KEY_TERM_UNITS[1];
+    if (/\b(corporate social responsibility|csr|business ethics|ethical|stakeholder model|accountability|transparency|probity|bribe|greenwashing|delocaliz|outsource|redundancy|rationalization|restructur|labour|labor market|philanthropy)\b/.test(text)) return KEY_TERM_UNITS[9];
+    return KEY_TERM_UNITS[0];
+  }
+
+  function getKeyTermResultCounts() {
+    const counts = { correct: 0, incorrect: 0, unstudied: 0 };
+    KEY_TERMS.forEach(function (entry) {
+      const result = state.keyTermFirstResults[entry[0]];
+      if (result === "correct") counts.correct += 1;
+      else if (result === "incorrect") counts.incorrect += 1;
+      else counts.unstudied += 1;
+    });
+    return counts;
+  }
+
+  function getAcceptedKeyTermAnswers(term) {
+    const answers = [term];
+    term.split(/\s*\/\s*/).forEach(function (part) {
+      answers.push(part);
+      answers.push(part.replace(/\s*\([^)]*\)/g, "").trim());
+      const acronyms = part.match(/\(([^)]+)\)/g) || [];
+      acronyms.forEach(function (value) {
+        const acronym = value.slice(1, -1).trim();
+        if (/^[A-Z0-9]{2,6}$/.test(acronym)) answers.push(acronym);
+      });
+    });
+    return Array.from(new Set(answers.map(normalizeText).filter(Boolean)));
+  }
+
+  function getKeyTermGroup(mode, unit, category, learningStatus) {
+    if (mode === "unit") {
+      return KEY_TERMS.filter(function (entry) {
+        const result = state.keyTermFirstResults[entry[0]];
+        const matchesStatus = learningStatus === "all" ||
+          (learningStatus === "learned" ? result === "correct" : result !== "correct");
+        return matchesStatus && getKeyTermUnit(entry) === unit;
+      });
+    }
+    if (mode === "category") {
+      return KEY_TERMS.filter(function (entry) {
+        const result = state.keyTermFirstResults[entry[0]];
+        if (category === "unstudied") return !result;
+        return result === category;
+      });
+    }
+    return KEY_TERMS.filter(function (entry) {
+      const result = state.keyTermFirstResults[entry[0]];
+      return learningStatus === "all" ||
+        (learningStatus === "learned" ? result === "correct" : result !== "correct");
+    });
+  }
+
+  function shuffleKeyTermItems(items) {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const temp = items[i];
+      items[i] = items[j];
+      items[j] = temp;
+    }
+    return items;
+  }
+
+  function startKeyTermRetryRound(session) {
+    if (session.queue.length || !session.retryQueue.length) return false;
+    session.queue = shuffleKeyTermItems(session.retryQueue);
+    session.retryQueue = [];
+    return true;
+  }
+
+  function renderKeyTermSetup() {
+    keyTermsSetup.style.display = "block";
+    keyTermsSessionView.style.display = "none";
+    keyTermsDone.style.display = "none";
+
+    const counts = getKeyTermResultCounts();
+    keyTermsCorrectCount.textContent = counts.correct + " correct first try";
+    keyTermsIncorrectCount.textContent = counts.incorrect + " incorrect first try";
+    keyTermsUnstudiedCount.textContent = counts.unstudied + " not studied";
+
+    const mode = keyTermsMode.value;
+    const unitMode = mode === "unit";
+    const randomMode = mode === "random";
+    const categoryMode = mode === "category";
+    keyTermsLearningStatusField.style.display = categoryMode ? "none" : "block";
+    keyTermsUnitField.style.display = unitMode ? "block" : "none";
+    keyTermsCountField.style.display = randomMode ? "block" : "none";
+    keyTermsCategoryField.style.display = categoryMode ? "block" : "none";
+    keyTermsRandomCount.disabled = !randomMode;
+
+    const group = getKeyTermGroup(mode, keyTermsUnit.value, keyTermsCategory.value, keyTermsLearningStatus.value);
+    const availableCount = group.length;
+    keyTermsRandomCount.max = String(availableCount);
+    if (Number(keyTermsRandomCount.value) > availableCount) {
+      keyTermsRandomCount.value = String(availableCount);
+    }
+
+    keyTermsAvailableCount.textContent = availableCount + (availableCount === 1 ? " term available." : " terms available.");
+    const randomCount = Number(keyTermsRandomCount.value);
+    keyTermsStartBtn.disabled = availableCount === 0 ||
+      (randomMode && (!Number.isInteger(randomCount) || randomCount < 1 || randomCount > availableCount));
+
+    const activeSession = state.keyTermSession && state.keyTermSession.status === "active" &&
+      (state.keyTermSession.queue.length + state.keyTermSession.retryQueue.length) > 0;
+    keyTermsResumePanel.style.display = activeSession ? "block" : "none";
+    if (activeSession) {
+      keyTermsResumeText.textContent = "Paused session: " + state.keyTermSession.label +
+        " · " + (state.keyTermSession.queue.length + state.keyTermSession.retryQueue.length) +
+        " terms left, including repeats.";
+    }
+  }
+
+  function renderKeyTermSession() {
+    const session = state.keyTermSession;
+    if (session && session.status === "active" && startKeyTermRetryRound(session)) {
+      saveState();
+    }
+    const term = session && session.queue[0];
+    const entry = term && KEY_TERM_BY_NAME.get(term);
+    if (!session || session.status !== "active" || !entry) {
+      renderKeyTermSetup();
+      return;
+    }
+    keyTermsSetup.style.display = "none";
+    keyTermsSessionView.style.display = "block";
+    keyTermsDone.style.display = "none";
+    keyTermTransitioning = false;
+    keyTermsAnswerInput.disabled = false;
+    keyTermsSubmitBtn.disabled = false;
+    keyTermsPauseBtn.disabled = false;
+    keyTermsSessionView.classList.remove("is-correct", "is-leaving", "is-entering");
+    void keyTermsSessionView.offsetWidth;
+    keyTermsSessionView.classList.add("is-entering");
+    setTimeout(function () { keyTermsSessionView.classList.remove("is-entering"); }, 300);
+    keyTermsIndex.textContent = "Completed " + session.completed.length + " of " + session.items.length +
+      " · " + session.label;
+    keyTermsRemaining.textContent = (session.queue.length + session.retryQueue.length) +
+      " to go (including repeats)";
+    keyTermsProgress.style.width = ((session.completed.length / session.items.length) * 100) + "%";
+    keyTermsDefinition.textContent = entry[1];
+    keyTermsAnswerInput.value = "";
+    keyTermsSubmitBtn.textContent = session.awaitingAdvance ? "Confirm correction" : "Check term";
+    if (session.awaitingAdvance) {
+      keyTermFeedback = {
+        type: "incorrect",
+        title: "Not quite yet",
+        text: "Type the answer shown below and press Enter to continue. This definition will return at the end of the session.",
+        answer: entry[0]
+      };
+    }
+    renderKeyTermFeedback();
+    keyTermsAnswerInput.focus();
+  }
+
+  function renderKeyTermFeedback() {
+    if (!keyTermFeedback) {
+      keyTermsFeedback.hidden = true;
+      keyTermsFeedback.className = "keyterms-feedback";
+      keyTermsFeedbackIcon.textContent = "";
+      keyTermsFeedbackTitle.textContent = "";
+      keyTermsFeedbackMessage.textContent = "";
+      keyTermsCorrectAnswer.textContent = "";
+      keyTermsCorrectAnswerWrap.style.display = "none";
+      return;
+    }
+
+    keyTermsFeedback.hidden = false;
+    keyTermsFeedback.className = "keyterms-feedback " + keyTermFeedback.type;
+    keyTermsFeedbackIcon.textContent = keyTermFeedback.type === "correct" ? "✓" : "!";
+    keyTermsFeedbackTitle.textContent = keyTermFeedback.title;
+    keyTermsFeedbackMessage.textContent = keyTermFeedback.text;
+    keyTermsCorrectAnswer.textContent = keyTermFeedback.answer || "";
+    keyTermsCorrectAnswerWrap.style.display = keyTermFeedback.answer ? "flex" : "none";
+  }
+
+  function showKeyTermCompletion() {
+    const session = state.keyTermSession;
+    const counts = { correct: 0, incorrect: 0 };
+    session.items.forEach(function (term) {
+      if (state.keyTermFirstResults[term] === "correct") counts.correct += 1;
+      else if (state.keyTermFirstResults[term] === "incorrect") counts.incorrect += 1;
+    });
+    keyTermsSetup.style.display = "none";
+    keyTermsSessionView.style.display = "none";
+    keyTermsDone.style.display = "block";
+    keyTermsSessionSummary.textContent = session.label + " · " + session.items.length + " terms completed. " +
+      counts.correct + " correct first try; " + counts.incorrect + " incorrect first try (then repeated until correct).";
+  }
+
+  function animateKeyTermAdvance(session, onComplete) {
+    const reducedMotion = window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    keyTermTransitioning = true;
+    keyTermsAnswerInput.disabled = true;
+    keyTermsSubmitBtn.disabled = true;
+    keyTermsPauseBtn.disabled = true;
+    renderKeyTermFeedback();
+    keyTermsSessionView.classList.remove("is-entering", "is-leaving", "is-correct");
+    void keyTermsSessionView.offsetWidth;
+    keyTermsSessionView.classList.add("is-correct");
+
+    setTimeout(function () {
+      if (state.keyTermSession !== session || activeView !== "keyterms") {
+        keyTermTransitioning = false;
+        keyTermsAnswerInput.disabled = false;
+        keyTermsSubmitBtn.disabled = false;
+        keyTermsPauseBtn.disabled = false;
+        keyTermsSessionView.classList.remove("is-correct", "is-leaving");
+        return;
+      }
+      keyTermsSessionView.classList.remove("is-correct");
+      keyTermsSessionView.classList.add("is-leaving");
+      setTimeout(function () {
+        keyTermsSessionView.classList.remove("is-leaving");
+        keyTermTransitioning = false;
+        keyTermsAnswerInput.disabled = false;
+        keyTermsSubmitBtn.disabled = false;
+        keyTermsPauseBtn.disabled = false;
+        if (state.keyTermSession === session && activeView === "keyterms") onComplete();
+      }, reducedMotion ? 0 : 180);
+    }, reducedMotion ? 0 : 380);
+  }
+
+  function getWordCombinationGroup(q) {
+    if (!q || q.hint !== "Use a word combination from the bank." || !q.wordbank) return null;
+    return getAllQuestions().filter(function (item) {
+      return item.unit === q.unit &&
+        item.hint === q.hint &&
+        JSON.stringify(item.wordbank) === JSON.stringify(q.wordbank);
+    });
+  }
+
+  function renderWordCombinationSet(group) {
+    setWordbank.innerHTML = '<span class="wordbank-label">Shared answer bank — drag an option to a blank</span>' +
+      group[0].wordbank.map(function (word) {
+        return '<button type="button" class="wb-chip" draggable="true" data-word="' +
+          escapeHtml(word) + '">' + escapeHtml(word) + "</button>";
+      }).join("");
+
+    setQuestions.innerHTML = group.map(function (question, questionIndex) {
+      const fragments = question.prompt.split(/_{4,}/);
+      const status = state.results[question.id];
+      const inputs = question.answers.map(function (_answer, gapIndex) {
+        const statusClass = status === "correct" ? " is-correct" : (status === "incorrect" ? " is-wrong" : "");
+        const draft = wordCombinationDrafts[question.id] && wordCombinationDrafts[question.id][gapIndex] || "";
+        return '<input type="text" class="set-answer-input' + statusClass +
+          '" data-qid="' + escapeHtml(question.id) + '" data-gap-index="' + gapIndex +
+          '" autocomplete="off" spellcheck="false" aria-label="Answer for question ' +
+          (questionIndex + 1) + '" placeholder="Drop or type answer" value="' + escapeHtml(draft) + '">';
+      });
+      let prompt = "";
+      fragments.forEach(function (fragment, index) {
+        prompt += escapeHtml(fragment);
+        if (index < fragments.length - 1) prompt += inputs.shift() || "";
+      });
+      return '<div class="set-question"><div class="set-question-text">' + prompt + "</div></div>";
+    }).join("");
+  }
+
+  function updateHeaderAndStats() {
+    const all = getAllQuestions();
+    totalQuestionsPill.textContent = activeView === "keyterms" ? KEY_TERMS.length + " keyterms" : all.length + " questions";
+
+    streakNum.textContent = String(state.streak);
+    const modTwo = state.streak % 2;
+    const pct = state.streak > 0 && modTwo === 0 ? 100 : (modTwo / 2) * 100;
+    streakFill.style.width = pct + "%";
+    const toNext = modTwo === 0 ? 2 : 1;
+    streakGoalText.textContent = modTwo + "/2 to next streak · " + toNext + " to boost";
+
+    const mistakeIds = all.filter(function (q) {
+      return state.results[q.id] === "incorrect" || !!state.flagged[q.id];
+    });
+    mistakesBadge.textContent = String(mistakeIds.length);
+  }
+
+  function renderCurrentQuestion() {
+    const list = getFilteredQuestions();
+    filteredCountText.textContent = list.length + (list.length === 1 ? " question" : " questions");
+
+    if (!list.length) {
+      qUnitBadge.textContent = "No match";
+      qMetaRight.textContent = "0 / " + getAllQuestions().length + " · 0 attempts";
+      qProgressFill.style.width = "0%";
+      qPrompt.textContent = "No questions match the current filter.";
+      qPrompt.style.display = "block";
+      qHint.textContent = "Try switching 'All units' or 'All questions'.";
+      qHint.style.display = "block";
+      wordbankStrip.style.display = "none";
+      wordCombinationSet.style.display = "none";
+      inputsStack.innerHTML = "";
+      inputsStack.style.display = "flex";
+      checkBtn.textContent = "Check answer";
+      revealBtn.textContent = "Reveal answer";
+      retryBtn.textContent = "Retry";
+      qIndexLabel.textContent = "0 of 0";
+      prevBtn.disabled = true;
+      nextBtn.disabled = true;
+      feedbackBox.className = "feedback-box";
+      numGrid.innerHTML = "";
+      navPageBar.style.display = "none";
+      navScoreText.textContent = "0/0 correct";
+      return;
+    }
+
+    let currentIdx = list.findIndex(function (q) { return q.id === state.currentId; });
+    if (currentIdx === -1) {
+      currentIdx = 0;
+      state.currentId = list[0].id;
+    }
+    const q = list[currentIdx];
+    const wordCombinationGroup = getWordCombinationGroup(q);
+
+    // Keep navigator page aligned with current index
+    state.navPage = Math.floor(currentIdx / NAV_PAGE_SIZE);
+
+    qUnitBadge.textContent = q.unit;
+    const att = state.attempts[q.id] || 0;
+    qMetaRight.textContent = (currentIdx + 1) + " / " + list.length + " · " + att + (att === 1 ? " attempt" : " attempts") +
+      (wordCombinationGroup ? " · " + wordCombinationGroup.length + "-question set" : "");
+    qProgressFill.style.width = (((currentIdx + 1) / list.length) * 100) + "%";
+    qPrompt.style.display = wordCombinationGroup ? "none" : "block";
+    qHint.style.display = wordCombinationGroup ? "none" : "block";
+    inputsStack.style.display = wordCombinationGroup ? "none" : "flex";
+    wordCombinationSet.style.display = wordCombinationGroup ? "block" : "none";
+    checkBtn.textContent = wordCombinationGroup ? "Check all answers" : "Check answer";
+    revealBtn.textContent = wordCombinationGroup ? "Reveal all answers" : "Reveal answer";
+    retryBtn.textContent = wordCombinationGroup ? "Retry set" : "Retry";
+
+    if (wordCombinationGroup) {
+      renderWordCombinationSet(wordCombinationGroup);
+      wordbankStrip.style.display = "none";
+      inputsStack.innerHTML = "";
+    } else {
+      qPrompt.textContent = q.prompt;
+
+      if (q.hint) {
+        qHint.textContent = q.hint;
+      } else if (q.answers.length > 1) {
+        qHint.textContent = "This item has " + q.answers.length + " blanks — fill each blank in order.";
+      } else {
+        qHint.textContent = "Type the missing word, phrase, or option letter.";
+      }
+
+      if (q.wordbank && q.wordbank.length) {
+        wordbankStrip.style.display = "flex";
+        wordbankStrip.innerHTML = '<span class="wordbank-label">Word bank (click to fill active/next blank)</span>' +
+          q.wordbank.map(function (w) {
+            return '<button type="button" class="wb-chip" data-word="' + escapeHtml(w) + '">' + escapeHtml(w) + "</button>";
+          }).join("");
+      } else {
+        wordbankStrip.style.display = "none";
+        wordbankStrip.innerHTML = "";
+      }
+
+      const prevStatus = state.results[q.id];
+      inputsStack.innerHTML = q.answers.map(function (_ans, idx) {
+        const multi = q.answers.length > 1;
+        const statusCls = prevStatus === "correct" ? " is-correct" : (prevStatus === "incorrect" ? " is-wrong" : "");
+        return (
+          '<div class="gap-row">' +
+          (multi ? '<span class="gap-tag">Blank ' + (idx + 1) + "</span>" : "") +
+          '<input type="text" class="gap-input' + statusCls + '" data-gap-index="' + idx + '" autocomplete="off" spellcheck="false" placeholder="' +
+          (multi ? "Type answer for blank " + (idx + 1) + "..." : "Type the missing word or phrase...") +
+          '" />' +
+          "</div>"
+        );
+      }).join("");
+    }
+
+    const isFlagged = !!state.flagged[q.id];
+    flagBtn.classList.toggle("flagged", isFlagged);
+    flagBtn.textContent = isFlagged ? "★ Flagged" : "☆ Flag for review";
+
+    prevBtn.disabled = currentIdx === 0;
+    nextBtn.disabled = currentIdx === list.length - 1;
+    qIndexLabel.textContent = (currentIdx + 1) + " of " + list.length;
+
+    renderFeedback();
+    renderNavigator(list, currentIdx);
+    saveState();
+  }
+
+  function renderFeedback() {
+    if (!activeFeedback) {
+      feedbackBox.className = "feedback-box";
+      feedbackBox.innerHTML = "";
+      return;
+    }
+    feedbackBox.className = "feedback-box show " + activeFeedback.type;
+    feedbackBox.innerHTML =
+      "<div><strong>" + escapeHtml(activeFeedback.title) + "</strong></div>" +
+      (activeFeedback.detail ? '<div class="answer-detail">' + activeFeedback.detail + "</div>" : "");
+  }
+
+  function renderNavigator(list, currentIdx) {
+    const totalFiltered = list.length;
+    const correctInFiltered = list.filter(function (q) { return state.results[q.id] === "correct"; }).length;
+    navScoreText.textContent = correctInFiltered + "/" + totalFiltered + " correct";
+
+    const totalPages = Math.max(1, Math.ceil(totalFiltered / NAV_PAGE_SIZE));
+    if (state.navPage >= totalPages) state.navPage = totalPages - 1;
+    if (state.navPage < 0) state.navPage = 0;
+
+    if (totalPages > 1) {
+      navPageBar.style.display = "flex";
+      const start = state.navPage * NAV_PAGE_SIZE;
+      const end = Math.min(totalFiltered, start + NAV_PAGE_SIZE);
+      navPageLabel.textContent = (start + 1) + "–" + end + " of " + totalFiltered;
+      navPrevPage.disabled = state.navPage === 0;
+      navNextPage.disabled = state.navPage >= totalPages - 1;
+    } else {
+      navPageBar.style.display = "none";
+    }
+
+    const startIdx = state.navPage * NAV_PAGE_SIZE;
+    const endIdx = Math.min(totalFiltered, startIdx + NAV_PAGE_SIZE);
+    const slice = list.slice(startIdx, endIdx);
+
+    numGrid.innerHTML = slice.map(function (q, offset) {
+      const globalIdx = startIdx + offset;
+      const cls = ["num-btn"];
+      if (globalIdx === currentIdx) cls.push("is-current");
+      if (state.results[q.id] === "correct") cls.push("is-correct");
+      else if (state.results[q.id] === "incorrect") cls.push("is-incorrect");
+      if (state.flagged[q.id]) cls.push("is-flagged");
+      return '<button type="button" class="' + cls.join(" ") + '" data-qid="' + escapeHtml(q.id) + '">' + (globalIdx + 1) + "</button>";
+    }).join("");
+  }
+
+  function getCurrentQuestionObj() {
+    const list = getFilteredQuestions();
+    return list.find(function (q) { return q.id === state.currentId; }) || list[0] || null;
+  }
+
+  function handleCheckWordCombinationSet(group) {
+    const inputEls = Array.from(setQuestions.querySelectorAll(".set-answer-input"));
+    if (inputEls.every(function (input) { return !normalizeText(input.value); })) {
+      activeFeedback = {
+        type: "info",
+        title: "Enter an answer first",
+        detail: "Drag an option into a blank or type an answer before checking."
+      };
+      renderFeedback();
+      return;
+    }
+
+    let correctCount = 0;
+    const expected = [];
+    group.forEach(function (question) {
+      const questionInputs = inputEls.filter(function (input) {
+        return input.getAttribute("data-qid") === question.id;
+      });
+      state.attempts[question.id] = (state.attempts[question.id] || 0) + 1;
+      let allCorrect = true;
+      questionInputs.forEach(function (input) {
+        const answerIndex = Number(input.getAttribute("data-gap-index"));
+        const correct = isGapCorrect(input.value, question.answers[answerIndex]);
+        input.classList.remove("is-correct", "is-wrong");
+        input.classList.add(correct ? "is-correct" : "is-wrong");
+        if (!correct) allCorrect = false;
+      });
+      state.results[question.id] = allCorrect ? "correct" : "incorrect";
+      if (allCorrect) {
+        correctCount += 1;
+        state.streak += 1;
+      } else {
+        state.streak = 0;
+        expected.push(escapeHtml(question.prompt) + " <strong>" +
+          escapeHtml(question.answers.map(function (answers) { return answers[0]; }).join(" ")) + "</strong>");
+      }
+    });
+
+    activeFeedback = {
+      type: correctCount === group.length ? "ok" : "err",
+      title: correctCount + " of " + group.length + " correct",
+      detail: expected.length ? "Review: " + expected.join("<br>") : "All sentences are correct."
+    };
+    updateHeaderAndStats();
+    renderFeedback();
+    const list = getFilteredQuestions();
+    const currentIdx = list.findIndex(function (question) { return question.id === state.currentId; });
+    qMetaRight.textContent = (currentIdx + 1) + " / " + list.length + " · " +
+      (state.attempts[state.currentId] || 0) + " attempts · " + group.length + "-question set";
+    renderNavigator(list, currentIdx);
+    saveState();
+  }
+
+  function handleCheckAnswer() {
+    const q = getCurrentQuestionObj();
+    if (!q) return;
+    const wordCombinationGroup = getWordCombinationGroup(q);
+    if (wordCombinationGroup) {
+      handleCheckWordCombinationSet(wordCombinationGroup);
+      return;
+    }
+    const inputEls = Array.from(inputsStack.querySelectorAll(".gap-input"));
+    const values = inputEls.map(function (el) { return el.value; });
+
+    if (values.every(function (v) { return !normalizeText(v); })) {
+      activeFeedback = {
+        type: "info",
+        title: "Enter an answer first",
+        detail: "Type your response into the blank input before checking."
+      };
+      renderFeedback();
+      return;
+    }
+
+    state.attempts[q.id] = (state.attempts[q.id] || 0) + 1;
+
+    let allOk = true;
+    inputEls.forEach(function (el, idx) {
+      const ok = isGapCorrect(el.value, q.answers[idx]);
+      el.classList.remove("is-correct", "is-wrong");
+      el.classList.add(ok ? "is-correct" : "is-wrong");
+      if (!ok) allOk = false;
+    });
+
+    const expectedText = q.answers.map(function (candList, idx) {
+      const label = q.answers.length > 1 ? "Blank " + (idx + 1) + ": " : "";
+      return label + "<strong>" + escapeHtml(candList[0]) + "</strong>";
+    }).join(" · ");
+
+    if (allOk) {
+      state.results[q.id] = "correct";
+      state.streak += 1;
+      activeFeedback = {
+        type: "ok",
+        title: "Correct!",
+        detail: "Accepted answer: " + expectedText
+      };
+    } else {
+      state.results[q.id] = "incorrect";
+      state.streak = 0;
+      activeFeedback = {
+        type: "err",
+        title: "Not quite — check the expected answer",
+        detail: "Expected: " + expectedText
+      };
+    }
+
+    updateHeaderAndStats();
+    renderCurrentQuestion();
+  }
+
+  function handleRevealAnswer() {
+    const q = getCurrentQuestionObj();
+    if (!q) return;
+    const wordCombinationGroup = getWordCombinationGroup(q);
+    if (wordCombinationGroup) {
+      const inputEls = Array.from(setQuestions.querySelectorAll(".set-answer-input"));
+      wordCombinationGroup.forEach(function (question) {
+        inputEls.filter(function (input) {
+          return input.getAttribute("data-qid") === question.id;
+        }).forEach(function (input) {
+          const answerIndex = Number(input.getAttribute("data-gap-index"));
+          input.value = question.answers[answerIndex][0];
+          input.classList.remove("is-wrong");
+          input.classList.add("is-correct");
+        });
+      });
+      activeFeedback = {
+        type: "info",
+        title: "Answers revealed",
+        detail: wordCombinationGroup.map(function (question) {
+          return escapeHtml(question.answers.map(function (answers) { return answers[0]; }).join(" "));
+        }).join(" · ")
+      };
+      renderFeedback();
+      return;
+    }
+    const inputEls = Array.from(inputsStack.querySelectorAll(".gap-input"));
+    inputEls.forEach(function (el, idx) {
+      el.value = q.answers[idx][0];
+      el.classList.remove("is-wrong");
+      el.classList.add("is-correct");
+    });
+    const detail = q.answers.map(function (candList, idx) {
+      const prefix = q.answers.length > 1 ? "Blank " + (idx + 1) + ": " : "";
+      const alts = candList.length > 1 ? " (also accepted: " + candList.slice(1).join(", ") + ")" : "";
+      return prefix + "<strong>" + escapeHtml(candList[0]) + "</strong>" + escapeHtml(alts);
+    }).join(" · ");
+
+    activeFeedback = {
+      type: "info",
+      title: "Answer revealed",
+      detail: detail
+    };
+    renderFeedback();
+  }
+
+  function handleRetry() {
+    const q = getCurrentQuestionObj();
+    if (!q) return;
+    const wordCombinationGroup = getWordCombinationGroup(q);
+    if (wordCombinationGroup) {
+      wordCombinationGroup.forEach(function (question) {
+        delete state.results[question.id];
+        delete wordCombinationDrafts[question.id];
+      });
+      setQuestions.querySelectorAll(".set-answer-input").forEach(function (input) {
+        input.value = "";
+        input.classList.remove("is-correct", "is-wrong");
+      });
+      activeFeedback = null;
+      updateHeaderAndStats();
+      renderFeedback();
+      const list = getFilteredQuestions();
+      renderNavigator(list, list.findIndex(function (item) { return item.id === state.currentId; }));
+      saveState();
+      const firstSetInput = setQuestions.querySelector(".set-answer-input");
+      if (firstSetInput) firstSetInput.focus();
+      return;
+    }
+    delete state.results[q.id];
+    activeFeedback = null;
+    updateHeaderAndStats();
+    renderCurrentQuestion();
+    const firstInput = inputsStack.querySelector(".gap-input");
+    if (firstInput) firstInput.focus();
+  }
+
+  function handleToggleFlag() {
+    const q = getCurrentQuestionObj();
+    if (!q) return;
+    if (state.flagged[q.id]) {
+      delete state.flagged[q.id];
+    } else {
+      state.flagged[q.id] = true;
+    }
+    updateHeaderAndStats();
+    renderCurrentQuestion();
+  }
+
+  function goToOffset(delta) {
+    const list = getFilteredQuestions();
+    if (!list.length) return;
+    const idx = list.findIndex(function (q) { return q.id === state.currentId; });
+    const nextIdx = Math.max(0, Math.min(list.length - 1, (idx === -1 ? 0 : idx) + delta));
+    state.currentId = list[nextIdx].id;
+    activeFeedback = null;
+    renderCurrentQuestion();
+  }
+
+  function populateKeyTermUnits() {
+    keyTermsUnit.innerHTML = KEY_TERM_UNITS.map(function (unit) {
+      return '<option value="' + escapeHtml(unit) + '">' + escapeHtml(unit) + "</option>";
+    }).join("");
+  }
+
+  function startKeyTermSession() {
+    if (state.keyTermSession && state.keyTermSession.status === "active" &&
+        (state.keyTermSession.queue.length + state.keyTermSession.retryQueue.length) &&
+        !confirm("Starting a new session will replace the paused session. Continue?")) {
+      return;
+    }
+    const mode = keyTermsMode.value;
+    let entries = getKeyTermGroup(mode, keyTermsUnit.value, keyTermsCategory.value, keyTermsLearningStatus.value);
+    let label;
+    if (mode === "random") {
+      const count = Number(keyTermsRandomCount.value);
+      if (!Number.isInteger(count) || count < 1 || count > entries.length) {
+        renderKeyTermSetup();
+        return;
+      }
+      shuffleKeyTermItems(entries);
+      entries = entries.slice(0, count);
+      label = "Random " + count + " terms";
+    } else if (mode === "unit") {
+      label = keyTermsUnit.value;
+    } else {
+      const labels = {
+        correct: "Correct first try",
+        incorrect: "Incorrect first try",
+        unstudied: "Not studied"
+      };
+      label = labels[keyTermsCategory.value];
+    }
+
+    if (!entries.length) {
+      renderKeyTermSetup();
+      return;
+    }
+    const items = entries.map(function (entry) { return entry[0]; });
+    state.keyTermSession = {
+      status: "active",
+      items: items,
+      queue: items.slice(),
+      retryQueue: [],
+      completed: [],
+      attempts: 0,
+      awaitingAdvance: false,
+      label: label
+    };
+    keyTermFeedback = null;
+    saveState();
+    renderKeyTermSession();
+  }
+
+  function handleKeyTermAnswer(e) {
+    e.preventDefault();
+    const session = state.keyTermSession;
+    if (session && session.status === "active" && startKeyTermRetryRound(session)) saveState();
+    if (keyTermTransitioning || !session || session.status !== "active" || !session.queue.length) return;
+
+    if (session.awaitingAdvance) {
+      const currentTerm = session.queue[0];
+      const currentEntry = KEY_TERM_BY_NAME.get(currentTerm);
+      if (!currentEntry) {
+        throw new Error("The current keyterm is missing from the loaded data.");
+      }
+      const correction = normalizeText(keyTermsAnswerInput.value);
+      if (!getAcceptedKeyTermAnswers(currentEntry[0]).includes(correction)) {
+        keyTermFeedback = {
+          type: "incorrect",
+          title: "Almost — try the correction again",
+          text: "Enter the term below exactly as shown before continuing.",
+          answer: currentEntry[0]
+        };
+        renderKeyTermFeedback();
+        keyTermsSubmitBtn.textContent = "Confirm correction";
+        keyTermsAnswerInput.focus();
+        return;
+      }
+      const termToRepeat = session.queue.shift();
+      session.retryQueue.push(termToRepeat);
+      session.awaitingAdvance = false;
+      startKeyTermRetryRound(session);
+      keyTermFeedback = {
+        type: "correct",
+        title: "Correction confirmed",
+        text: "Moving on. This term will return at the end of the session."
+      };
+      saveState();
+      animateKeyTermAdvance(session, function () {
+        keyTermFeedback = null;
+        renderKeyTermSession();
+      });
+      return;
+    }
+
+    const answer = normalizeText(keyTermsAnswerInput.value);
+    if (!answer) {
+      keyTermFeedback = {
+        type: "incorrect",
+        title: "Answer needed",
+        text: "Type the keyterm you think matches this definition."
+      };
+      renderKeyTermFeedback();
+      keyTermsAnswerInput.focus();
+      return;
+    }
+
+    const term = session.queue[0];
+    const entry = KEY_TERM_BY_NAME.get(term);
+    if (!entry) {
+      throw new Error("The current keyterm is missing from the loaded data.");
+    }
+    const correct = getAcceptedKeyTermAnswers(entry[0]).includes(answer);
+    session.attempts += 1;
+    if (!Object.prototype.hasOwnProperty.call(state.keyTermFirstResults, term)) {
+      state.keyTermFirstResults[term] = correct ? "correct" : "incorrect";
+    }
+
+    if (correct) {
+      session.queue.shift();
+      session.completed.push(term);
+      startKeyTermRetryRound(session);
+      keyTermFeedback = {
+        type: "correct",
+        title: "Correct!",
+        text: "Great work. Loading the next definition…"
+      };
+    } else {
+      session.awaitingAdvance = true;
+      keyTermFeedback = {
+        type: "incorrect",
+        title: "Not quite yet",
+        text: "Type the answer shown below and press Enter to continue. This definition will return at the end of the session.",
+        answer: entry[0]
+      };
+    }
+
+    if (correct && !session.queue.length && !session.retryQueue.length) {
+      session.status = "complete";
+      saveState();
+      animateKeyTermAdvance(session, showKeyTermCompletion);
+      return;
+    }
+    saveState();
+    if (correct) {
+      animateKeyTermAdvance(session, function () {
+        keyTermFeedback = null;
+        renderKeyTermSession();
+      });
+    } else {
+      renderKeyTermFeedback();
+      keyTermsSubmitBtn.textContent = "Confirm correction";
+    }
+  }
+
+  function switchView(viewName) {
+    activeView = viewName;
+    document.getElementById("navPractice").classList.toggle("active", viewName === "practice");
+    document.getElementById("navMistakes").classList.toggle("active", viewName === "mistakes");
+    document.getElementById("navKeyterms").classList.toggle("active", viewName === "keyterms");
+    if (viewName === "practice") {
+      pageTitle.textContent = "Gap-filling practice";
+      practiceView.style.display = "block";
+      mistakesView.style.display = "none";
+      keyTermsView.style.display = "none";
+      renderCurrentQuestion();
+    } else if (viewName === "mistakes") {
+      pageTitle.textContent = "Review mistakes";
+      practiceView.style.display = "none";
+      mistakesView.style.display = "block";
+      keyTermsView.style.display = "none";
+      renderMistakesList();
+    } else {
+      pageTitle.textContent = "Keyterms & vocabulary";
+      totalQuestionsPill.textContent = KEY_TERMS.length + " keyterms";
+      practiceView.style.display = "none";
+      mistakesView.style.display = "none";
+      keyTermsView.style.display = "block";
+      renderKeyTermSetup();
+    }
+  }
+
+  function renderMistakesList() {
+    const all = getAllQuestions();
+    const items = all.filter(function (q) {
+      return state.results[q.id] === "incorrect" || !!state.flagged[q.id];
+    });
+    if (!items.length) {
+      mistakesList.innerHTML = '<div class="empty-state">No incorrect or flagged questions yet. Great job!</div>';
+      return;
+    }
+    mistakesList.innerHTML = items.map(function (q) {
+      const tags = [];
+      if (state.results[q.id] === "incorrect") tags.push('<span style="color:var(--red);font-weight:700;font-size:12px;">Incorrect</span>');
+      if (state.flagged[q.id]) tags.push('<span style="color:var(--amber);font-weight:700;font-size:12px;">Flagged</span>');
+      const ansSummary = q.answers.map(function (c, i) {
+        return (q.answers.length > 1 ? "Blank " + (i + 1) + ": " : "") + c.join(" / ");
+      }).join(" · ");
+      return (
+        '<div class="mistake-item">' +
+        '<div class="mistake-item-top">' +
+        '<span class="unit-badge">' + escapeHtml(q.unit) + "</span>" +
+        '<div style="display:flex;gap:8px;align-items:center;">' + tags.join(" · ") + "</div>" +
+        "</div>" +
+        '<div style="font-weight:700;margin-bottom:6px;">' + escapeHtml(q.prompt) + "</div>" +
+        '<div style="font-size:13.5px;color:var(--green);margin-bottom:10px;">Answer: <strong>' + escapeHtml(ansSummary) + "</strong></div>" +
+        '<button type="button" class="btn-sec jump-mistake-btn" data-qid="' + escapeHtml(q.id) + '">Practice this question →</button>' +
+        "</div>"
+      );
+    }).join("");
+  }
+
+  // Event listeners
+  document.getElementById("navPractice").addEventListener("click", function () { switchView("practice"); });
+  document.getElementById("navMistakes").addEventListener("click", function () { switchView("mistakes"); });
+  document.getElementById("navKeyterms").addEventListener("click", function () { switchView("keyterms"); });
+  document.getElementById("backToPracticeBtn").addEventListener("click", function () { switchView("practice"); });
+
+  keyTermsMode.addEventListener("change", renderKeyTermSetup);
+  keyTermsLearningStatus.addEventListener("change", renderKeyTermSetup);
+  keyTermsUnit.addEventListener("change", renderKeyTermSetup);
+  keyTermsCategory.addEventListener("change", renderKeyTermSetup);
+  keyTermsRandomCount.addEventListener("input", renderKeyTermSetup);
+
+  keyTermsSetupForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    startKeyTermSession();
+  });
+
+  keyTermsResumeBtn.addEventListener("click", function () {
+    keyTermFeedback = null;
+    renderKeyTermSession();
+  });
+
+  keyTermsPauseBtn.addEventListener("click", function () {
+    keyTermFeedback = null;
+    renderKeyTermSetup();
+  });
+
+  keyTermsAnswerForm.addEventListener("submit", handleKeyTermAnswer);
+
+  keyTermsChooseGroupBtn.addEventListener("click", function () {
+    keyTermFeedback = null;
+    renderKeyTermSetup();
+  });
+
+  mistakesList.addEventListener("click", function (e) {
+    const btn = e.target.closest(".jump-mistake-btn");
+    if (!btn) return;
+    state.currentId = btn.getAttribute("data-qid");
+    state.unitFilter = "ALL";
+    state.statusFilter = "ALL";
+    unitFilter.value = "ALL";
+    statusFilter.value = "ALL";
+    activeFeedback = null;
+    switchView("practice");
+  });
+
+  unitFilter.addEventListener("change", function () {
+    state.unitFilter = unitFilter.value;
+    activeFeedback = null;
+    renderCurrentQuestion();
+  });
+
+  statusFilter.addEventListener("change", function () {
+    state.statusFilter = statusFilter.value;
+    activeFeedback = null;
+    renderCurrentQuestion();
+  });
+
+  shuffleBtn.addEventListener("click", function () {
+    state.shuffled = !state.shuffled;
+    if (state.shuffled) {
+      const ids = getAllQuestions().map(function (q) { return q.id; });
+      for (let i = ids.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = ids[i];
+        ids[i] = ids[j];
+        ids[j] = tmp;
+      }
+      state.shuffleOrder = ids;
+    } else {
+      state.shuffleOrder = [];
+    }
+    shuffleBtn.classList.toggle("active", state.shuffled);
+    activeFeedback = null;
+    renderCurrentQuestion();
+  });
+
+  wordbankStrip.addEventListener("click", function (e) {
+    const chip = e.target.closest(".wb-chip");
+    if (!chip) return;
+    const word = chip.getAttribute("data-word") || "";
+    const inputEls = Array.from(inputsStack.querySelectorAll(".gap-input"));
+    if (!inputEls.length) return;
+    const activeEl = document.activeElement && document.activeElement.classList.contains("gap-input")
+      ? document.activeElement
+      : inputEls.find(function (el) { return !el.value.trim(); }) || inputEls[0];
+    activeEl.value = word;
+    activeEl.focus();
+  });
+
+  setWordbank.addEventListener("click", function (e) {
+    const chip = e.target.closest(".wb-chip");
+    if (!chip) return;
+    const word = chip.getAttribute("data-word") || "";
+    const inputEls = Array.from(setQuestions.querySelectorAll(".set-answer-input"));
+    const activeEl = document.activeElement && document.activeElement.classList.contains("set-answer-input")
+      ? document.activeElement
+      : inputEls.find(function (el) { return !el.value.trim(); }) || inputEls[0];
+    if (!activeEl) return;
+    activeEl.value = word;
+    activeEl.dispatchEvent(new Event("input", { bubbles: true }));
+    activeEl.focus();
+  });
+
+  setWordbank.addEventListener("dragstart", function (e) {
+    const chip = e.target.closest(".wb-chip");
+    if (!chip || !e.dataTransfer) return;
+    e.dataTransfer.setData("text/plain", chip.getAttribute("data-word") || "");
+    e.dataTransfer.effectAllowed = "copy";
+  });
+
+  setQuestions.addEventListener("dragover", function (e) {
+    if (!e.target.closest(".set-answer-input")) return;
+    e.preventDefault();
+    if (e.dataTransfer) e.dataTransfer.dropEffect = "copy";
+  });
+
+  setQuestions.addEventListener("drop", function (e) {
+    const input = e.target.closest(".set-answer-input");
+    if (!input || !e.dataTransfer) return;
+    e.preventDefault();
+    input.value = e.dataTransfer.getData("text/plain");
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.focus();
+  });
+
+  setQuestions.addEventListener("input", function (e) {
+    const input = e.target.closest(".set-answer-input");
+    if (!input) return;
+    const qid = input.getAttribute("data-qid");
+    const gapIndex = Number(input.getAttribute("data-gap-index"));
+    if (!wordCombinationDrafts[qid]) wordCombinationDrafts[qid] = {};
+    wordCombinationDrafts[qid][gapIndex] = input.value;
+  });
+
+  setQuestions.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && e.target.closest(".set-answer-input")) {
+      e.preventDefault();
+      handleCheckAnswer();
+    }
+  });
+
+  inputsStack.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      handleCheckAnswer();
+    }
+  });
+
+  checkBtn.addEventListener("click", handleCheckAnswer);
+  revealBtn.addEventListener("click", handleRevealAnswer);
+  retryBtn.addEventListener("click", handleRetry);
+  flagBtn.addEventListener("click", handleToggleFlag);
+  prevBtn.addEventListener("click", function () { goToOffset(-1); });
+  nextBtn.addEventListener("click", function () { goToOffset(1); });
+
+  navPrevPage.addEventListener("click", function () {
+    state.navPage = Math.max(0, state.navPage - 1);
+    const list = getFilteredQuestions();
+    const idx = list.findIndex(function (q) { return q.id === state.currentId; });
+    renderNavigator(list, idx);
+    saveState();
+  });
+
+  navNextPage.addEventListener("click", function () {
+    const list = getFilteredQuestions();
+    const maxPage = Math.max(0, Math.ceil(list.length / NAV_PAGE_SIZE) - 1);
+    state.navPage = Math.min(maxPage, state.navPage + 1);
+    const idx = list.findIndex(function (q) { return q.id === state.currentId; });
+    renderNavigator(list, idx);
+    saveState();
+  });
+
+  numGrid.addEventListener("click", function (e) {
+    const btn = e.target.closest(".num-btn");
+    if (!btn) return;
+    const qid = btn.getAttribute("data-qid");
+    if (!qid) return;
+    state.currentId = qid;
+    activeFeedback = null;
+    if (activeView !== "practice") switchView("practice");
+    else renderCurrentQuestion();
+  });
+
+  document.getElementById("openAddBtn").addEventListener("click", function () {
+    addModal.classList.add("open");
+    document.getElementById("customPrompt").focus();
+  });
+
+  document.getElementById("cancelAddBtn").addEventListener("click", function () {
+    addModal.classList.remove("open");
+  });
+
+  addModal.addEventListener("click", function (e) {
+    if (e.target === addModal) addModal.classList.remove("open");
+  });
+
+  addQuestionForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const unitVal = customUnit.value;
+    const promptVal = document.getElementById("customPrompt").value.trim();
+    const ansRaw = document.getElementById("customAnswer").value.trim();
+    if (!promptVal || !ansRaw) return;
+    const alts = ansRaw.split("|").map(function (s) { return s.trim(); }).filter(Boolean);
+    if (!alts.length) return;
+    const newQ = {
+      id: "CUSTOM-" + Date.now(),
+      unit: unitVal,
+      prompt: promptVal,
+      answers: [alts],
+      wordbank: null,
+      hint: null
+    };
+    state.customQuestions.push(newQ);
+    state.currentId = newQ.id;
+    addModal.classList.remove("open");
+    addQuestionForm.reset();
+    updateHeaderAndStats();
+    switchView("practice");
+  });
+
+  document.getElementById("resetBtn").addEventListener("click", function () {
+    if (!confirm("Reset all answers, attempts, flags, and streak progress?")) return;
+    state.results = {};
+    state.attempts = {};
+    state.flagged = {};
+    state.streak = 0;
+    activeFeedback = null;
+    saveState();
+    updateHeaderAndStats();
+    renderCurrentQuestion();
+    if (activeView === "mistakes") renderMistakesList();
+  });
+
+  // Initial boot
+  populateUnitOptions();
+  populateKeyTermUnits();
+  keyTermsCount.textContent = String(KEY_TERMS.length);
+  shuffleBtn.classList.toggle("active", !!state.shuffled);
+  updateHeaderAndStats();
+  renderCurrentQuestion();
+  renderKeyTermSetup();
+})();
+</script>
+</body>
+</html>
